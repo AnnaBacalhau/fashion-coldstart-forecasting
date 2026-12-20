@@ -1,0 +1,40 @@
+# ---------- Data: Visuelle 2.0 is licensed, never commit it ----------
+# Keep the empty folder structure (.gitkeep) but ignore every data file.
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# ---------- Tools ----------
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+mlruns/
+mlartifacts/
+
+# ---------- Model caches and large outputs ----------
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.parquet
+
+# ---------- Secrets ----------
+.env
+*.key
+credentials*.json
+
+# ---------- Editors and macOS ----------
+.DS_Store
+.vscode/
+.idea/
+
+# ---------- Claude Code local settings ----------
+.claude/settings.local.json
