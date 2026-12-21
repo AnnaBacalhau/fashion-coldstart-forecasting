@@ -1,7 +1,7 @@
 """Step 9 - Experiment tracking with MLflow (suivi des expériences), stored locally.
 
 Run metadata goes to a SQLite file (mlflow.db), artifacts to ./mlartifacts
-(recent MLflow versions no longer support plain ./mlruns folders).
+(recent MLflow versions refuse the old plain-folder store).
 
 One MLflow run per method, grouped in an experiment per dataset, with:
 - parameters: seasons of each split part, method name

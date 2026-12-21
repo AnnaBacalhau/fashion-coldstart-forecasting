@@ -13,7 +13,7 @@ def test_root_dir_contains_pyproject():
 
 
 def test_data_folders_live_under_data_dir():
-    for folder in (config.RAW_DIR, config.INTERIM_DIR, config.PROCESSED_DIR):
+    for folder in (config.RAW_DIR, config.PROCESSED_DIR):
         assert folder.parent == config.DATA_DIR
 
 

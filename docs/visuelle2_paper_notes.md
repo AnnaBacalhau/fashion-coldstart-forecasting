@@ -55,7 +55,8 @@ Table 2 - SO-fore2-1
 - The closest task is **"Demand CrossAttnRNN w/ image"** (WAPE 89.02): new products, no past sales.
 - The paper works at **item x shop** level; this project forecasts at **product** level (all shops added up).
   Summing over shops cancels part of the noise, so product-level WAPE is expected to be LOWER for the
-  same model quality. A fair comparison needs the item x shop level: to add once the data is loaded.
+  same model quality. The pipeline therefore also reports WAPE / MAE at item x shop level
+  (product forecast split over its shops by their past sales): see docs/results.md.
 - The paper's test set is the 10 % most recent item-shop pairs; ours is the last full season.
 - Conclusion: report the paper's numbers as **context**, not as a head-to-head ranking, unless both the
   level and the split are matched.

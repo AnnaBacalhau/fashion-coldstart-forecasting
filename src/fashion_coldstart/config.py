@@ -15,7 +15,6 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 
 DATA_DIR = ROOT_DIR / "data"
 RAW_DIR = DATA_DIR / "raw"  # original Visuelle 2.0 files, never modified
-INTERIM_DIR = DATA_DIR / "interim"  # cleaned / intermediate tables
 PROCESSED_DIR = DATA_DIR / "processed"  # model-ready features (e.g. cached CLIP embeddings)
 REPORTS_DIR = ROOT_DIR / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"

@@ -1,12 +1,15 @@
 # Fashion cold-start sales forecasting
 
+[![CI](https://github.com/AnnaBacalhau/fashion-coldstart-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/AnnaBacalhau/fashion-coldstart-forecasting/actions/workflows/ci.yml)
+
 How many units of a garment that has **never been sold** should a retailer order?
 This project forecasts the first 12 weeks of sales of new fashion products from what is known
 **before launch** (photo, attributes, price, Google Trends, similar past products), turns each
 forecast into a **calibrated range**, and compares methods by the **cost of the resulting order**.
 
 Built on the public [Visuelle 2.0](https://humaticslab.github.io/forecasting/visuelle) dataset
-(5,355 products, 110 shops, Italian fast fashion, 2016–2019). Runs on a CPU laptop in under a minute.
+(5,355 products, 110 shops, Italian fast fashion, 2016–2019). Runs on a CPU laptop: about 2 minutes
+the first time (image embeddings), 35 seconds after that.
 
 ![Forecast error per method](reports/figures/wape_by_method.png)
 
@@ -96,7 +99,7 @@ src/fashion_coldstart/
   figures.py       README figures, drawn from the result files
 app/               Streamlit demo
 tests/             31 pytest tests (CI: ruff + pytest on every push)
-docs/              results, paper notes, step-by-step review
+docs/              results and notes on the dataset paper
 reports/           result tables and figures
 ```
 

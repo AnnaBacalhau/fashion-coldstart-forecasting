@@ -211,3 +211,17 @@ green ✅ or red ❌ next to each commit. A recruiter sees the code is clean and
 
 ### Next steps
 - Review by the author; Mondrian (per-category) conformal; step 11 README.
+
+---
+
+## 2026-12-21 (evening) — Session 4: final README, licence, repository review
+
+- Step 11: final README for recruiters (results first, method table with the "why", limitations,
+  reproduction); 3 figures generated from the result files by `figures.py` (example product chosen
+  automatically as the median-error case, to avoid cherry-picking).
+- MIT licence for the code (data not covered, not included).
+- Branch `autonomous/steps-2-10` fast-forward merged into `main`.
+- Repository review: removed unused empty folders (`notebooks/`, `data/interim/`); moved the personal
+  review note (`docs/review-steps-2-10.md`) and the interview sheet to the git-ignored `private/`
+  folder; fixed outdated sentences; corrected the runtime claim (≈2 min first run, 35 s after);
+  added a CI badge.

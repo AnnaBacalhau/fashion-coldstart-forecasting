@@ -1,6 +1,6 @@
 """Step 10 - Demo app: pick a test product, see its image, its analogues and every forecast.
 
-Run first the pipeline (it writes the predictions), then:
+First run the pipeline (it writes the predictions), then:
     uv run streamlit run app/streamlit_app.py
 """
 
