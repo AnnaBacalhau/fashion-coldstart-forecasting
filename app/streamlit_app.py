@@ -17,6 +17,33 @@ from fashion_coldstart.split import make_season_split
 st.set_page_config(page_title="Cold-start fashion forecasting", layout="wide")
 
 
+DATA_AUTHORS = "Geri Skenderi, Christian Joppi, Matteo Denitto, Berniero Scarpa and Marco Cristani"
+DATA_REPO = "https://github.com/HumaticsLAB/visuelle2.0-code"
+DATA_PAGE = "https://humaticslab.github.io/forecasting/visuelle"
+PAPER = "https://arxiv.org/abs/2204.06972"
+LICENCE = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+
+
+def attribution(compact: bool = False) -> str:
+    """Credit required by the CC BY-NC-SA 4.0 licence: authors, source, licence, changes."""
+    if compact:
+        return (
+            f"**Data:** [Visuelle 2.0]({DATA_PAGE}) by {DATA_AUTHORS} "
+            f"([HumaticsLAB repository]({DATA_REPO}) · [paper]({PAPER})), "
+            f"licensed under [CC BY-NC-SA 4.0]({LICENCE})."
+        )
+    return (
+        f"**Data source:** [Visuelle 2.0]({DATA_PAGE})  \n"
+        f"**Authors:** {DATA_AUTHORS}  \n"
+        f"**Repository:** [HumaticsLAB/visuelle2.0-code]({DATA_REPO})  \n"
+        "**Paper:** [The Multi-Modal Universe of Fast-Fashion: "
+        f"The Visuelle 2.0 Benchmark]({PAPER}) (CVPR Workshops 2022)  \n"
+        f"**Licence:** [CC BY-NC-SA 4.0]({LICENCE}), non-commercial use  \n"
+        "**Changes made here:** weekly sales added up over shops per product, returns set to 0; "
+        "forecasts and intervals computed by this project and shared under the same licence."
+    )
+
+
 def show_image(images_dir, rel_path):
     """Show a product photo; some files of the dataset are corrupted, so never crash."""
     if images_dir is None:
@@ -53,6 +80,9 @@ if not available:
     )
     st.stop()
 
+with st.sidebar.expander("Data credits and licence", expanded=True):
+    st.markdown(attribution())
+
 data = st.sidebar.selectbox("Dataset", available)
 if data == "synthetic":
     st.warning("SYNTHETIC data: fake products and numbers, only to demonstrate the app.")
@@ -77,6 +107,7 @@ level = st.sidebar.radio("Interval", ["80 %", "50 %"])
 lo_col, hi_col = ("lo80", "hi80") if level == "80 %" else ("lo50", "hi50")
 
 st.title("Forecasting a garment that has never been sold")
+st.info(attribution(compact=True), icon="📚")
 left, right = st.columns([1, 2])
 with left:
     st.subheader(pid)

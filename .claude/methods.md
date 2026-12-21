@@ -225,3 +225,10 @@ green ✅ or red ❌ next to each commit. A recruiter sees the code is clean and
   review note (`docs/review-steps-2-10.md`) and the interview sheet to the git-ignored `private/`
   folder; fixed outdated sentences; corrected the runtime claim (≈2 min first run, 35 s after);
   added a CI badge.
+
+### Licence of the data (decision of the author, 2026-12-21)
+- The official repository `HumaticsLAB/visuelle2.0-code` carries a CC BY-NC-SA 4.0 licence
+  (`LICENSE.txt`). The author confirmed it as the licence of the Visuelle 2.0 data.
+- Consequences applied: attribution (authors, repository, paper, licence, changes made) shown at the
+  top of the README and permanently in the Streamlit app (banner + sidebar); derived results shared
+  under CC BY-NC-SA 4.0; code stays MIT; raw data still not included.

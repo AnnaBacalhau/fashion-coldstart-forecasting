@@ -1,6 +1,17 @@
 # Fashion cold-start sales forecasting
 
 [![CI](https://github.com/AnnaBacalhau/fashion-coldstart-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/AnnaBacalhau/fashion-coldstart-forecasting/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Data: CC BY-NC-SA 4.0](https://img.shields.io/badge/data-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+> **Licensing**
+> - **Code** (this repository): [MIT](LICENSE).
+> - **Data**: [Visuelle 2.0](https://humaticslab.github.io/forecasting/visuelle) by Geri Skenderi,
+>   Christian Joppi, Matteo Denitto, Berniero Scarpa and Marco Cristani
+>   ([HumaticsLAB/visuelle2.0-code](https://github.com/HumaticsLAB/visuelle2.0-code)), licensed under
+>   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): **non-commercial use only**,
+>   with attribution. Results derived from the data (forecasts, tables, figures) are shared under the
+>   same licence. The raw data is not included here: download it from the authors.
 
 How many units of a garment that has **never been sold** should a retailer order?
 This project forecasts the first 12 weeks of sales of new fashion products from what is known
@@ -105,8 +116,11 @@ reports/           result tables and figures
 
 ## Data and citation
 
-The data is **not** included in this repository and is not redistributed. The only condition stated by
-the authors is to cite their paper:
+Visuelle 2.0 is published by its authors under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (licence of the
+[official repository](https://github.com/HumaticsLAB/visuelle2.0-code)). The raw data is **not** included
+in this repository. Changes made by this project: weekly sales added up over shops per product,
+negative sales (returns) set to 0; forecasts and intervals are this project's own. Please cite the authors:
 
 ```bibtex
 @InProceedings{Skenderi_2022_CVPR,
@@ -121,5 +135,7 @@ the authors is to cite their paper:
 
 ## Licence
 
-Code: [MIT](LICENSE). The licence covers the code only; the Visuelle 2.0 data belongs to its authors
-and is not included.
+- Code: [MIT](LICENSE).
+- Visuelle 2.0 data and everything derived from it (result tables in `reports/`, figures, the app's
+  forecasts): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), non-commercial,
+  credit to the dataset authors above.
