@@ -2,16 +2,20 @@
 
 Branch: `autonomous/steps-2-10`. Nothing is pushed or merged. Read this, then decide step by step.
 
-## ⚠️ First: what is NOT done
+## Update 21 Dec, afternoon: steps 2–10 now run on the real data
 
-- **No result on real data.** The Visuelle 2.0 download failed (the zip became an empty 0-byte file
-  at 08:59). All code was written and tested on a **synthetic dataset** (*jeu de données
-  synthétique*: fake products whose numbers mean nothing). Synthetic results are git-ignored.
-- **The Visuelle adapter (`visuelle.py`) is untested.** It is based on the authors' public code, not
-  on the real files. It is the first thing to check when the data arrives.
-- **Sizes**: the benchmark files used by the authors aggregate sizes. Size-level results need a
-  size file from the download (to be found), or stay "allocated with the category size curve".
-- **Step 11 (final README)** waits for real results.
+- Data checked file by file (`python -m fashion_coldstart.visuelle describe`); the adapter was rewritten
+  for the real files. **Results: `docs/results.md`.**
+- ⚠️ **No size information in Visuelle 2.0** (no file has sizes). The "per size" goal cannot be evaluated.
+  The size-curve query was kept (it works on data with sizes) and a **launch-curve** query was added.
+- ⚠️ **Seasons overlap in time** (a few products launch very late or very early): the split now also uses
+  **date cut-offs**; 102 products (≈2 %) are excluded, counted at every run.
+- New after seeing the data: a **Poisson** version of gradient boosting (the log version under-forecasts
+  by 41 %), and an **item x shop** evaluation to compare with the paper.
+- Data quirks handled: 1 corrupted image (replaced by its category's mean embedding), 3,386 negative
+  weekly sales (returns) clipped at 0, launch dates that differ by shop (first launch used).
+- Everything runs in 35 s, plus ≈75 s once for the CLIP embeddings: far below 30 min per step.
+- **Step 11 (final README)** is not done yet.
 
 ## How to check everything in 3 commands
 
@@ -103,6 +107,9 @@ uv run mlflow ui --backend-store-uri sqlite:///mlflow.db         # step 9: brows
 
 ## Decisions waiting for you
 1. Steps 4 and 6: are my interpretations OK (top-down baselines, Chronos on trends)?
-2. Business cost ratio: keep 1:1 by default?
-3. Item x shop evaluation, to compare fairly with the paper: worth adding?
-4. Code licence (MIT recommended).
+2. Business cost ratio: keep 1:1 as the headline, with the sensitivity table?
+3. Sizes: drop the "per size" goal from the README, or present it as "method ready, data missing"?
+4. Per-category (Mondrian) conformal intervals, to fix under-covered categories: add it?
+5. The committed `reports/results/queries/*_visuelle.csv` are category-level aggregates: OK to
+   publish, or keep them local?
+6. Code licence (MIT recommended).

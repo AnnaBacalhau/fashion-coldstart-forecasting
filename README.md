@@ -3,9 +3,8 @@
 Forecasting the first 12 weeks of sales of a **new fashion product that has no sales history**
 (*cold-start* forecasting), per product and then per size, with **calibrated prediction intervals**.
 
-> **Status:** work in progress. Steps 1–10 are implemented and tested on a synthetic dataset;
-> they have not yet been run on Visuelle 2.0. No results yet: this README will only report
-> numbers produced by the code in this repository, on the real data.
+> **Status:** work in progress. Steps 1–10 run on Visuelle 2.0; first results in
+> [docs/results.md](docs/results.md). The final write-up (step 11) is not done yet.
 
 ## Problem
 
@@ -55,7 +54,7 @@ does not redistribute any data file. Please cite the authors if you use the data
 | 10 | Streamlit demo app 🧪 |
 | 11 | Final README: results, limitations |
 
-🧪 = implemented and tested on synthetic data, not yet run on the real data.
+🧪 = implemented, tested, and run on Visuelle 2.0; under review.
 
 Everything runs on a CPU laptop (MacBook Air, no GPU), under 30 minutes per step.
 

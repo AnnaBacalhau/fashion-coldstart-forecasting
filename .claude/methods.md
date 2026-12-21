@@ -178,3 +178,36 @@ green ✅ or red ❌ next to each commit. A recruiter sees the code is clean and
 - Get a complete download, run `python -m fashion_coldstart.visuelle describe`, fix the adapter.
 - Run steps 2–10 on real data; check the leakage report, timings (< 30 min per step) and results.
 - Add an item x shop evaluation for a fairer comparison with the paper.
+
+---
+
+## 2026-12-21 (afternoon) — Session 3: steps 2–10 run on the real data
+
+### Data facts (checked on the files, not assumed)
+- 5,355 products, 110 shops, 106,850 item-shop rows; `sales.csv` holds raw units (the authors'
+  `stfore_*.csv` are the same rows divided by 53). Weekly discount and price in
+  `price_discount_series.csv`. Google Trends for every category / color / fabric value.
+- **No size information anywhere** → the per-size goal cannot be evaluated. Launch-curve query added.
+- Same product launches on different dates in different shops (median spread 4 weeks) → product
+  release = first launch. 3,386 negative weekly values (returns) clipped at 0.
+- Seasons overlap at their edges → **date cut-offs** added to the season split (5 % quantile of the
+  later part's launches); 102 products excluded. No hard leakage; soft overlap of 370 calibration
+  products with the test start, flagged.
+- One corrupted image (AI19/04442.png) → category-mean embedding; the app no longer crashes on it.
+
+### Decisions taken after seeing the results (and why they are not cherry-picking)
+- **Poisson gradient boosting added**, log version kept: the log target gave −41 % bias, a known
+  retransformation effect. Both are reported; no hyper-parameter tuning on the test set.
+- **Item x shop evaluation added** (product forecast split over its shops by past shop sales) so the
+  comparison with the paper is at the same level. Still a different test set: context only.
+
+### Results (details: docs/results.md)
+- Best WAPE: gradient boosting 76.7 % vs category average 82.8 %; kNN, Chronos, ARIMA/ETS/Croston do
+  not beat the category average.
+- Business cost vs category average: −6.5 % (1:1), −11.7 % (1:2); at 1:4 only Poisson helps (−4.7 %).
+- Conformal 80 % intervals: 80.5–86.2 % coverage overall, but as low as 59 % in some categories.
+- Item x shop: best WAPE 103.6 / MAE 1.18 vs paper's image-based demand model 89.02 / 0.99.
+- Runtime: 35 s for the pipeline, ≈75 s once for CLIP.
+
+### Next steps
+- Review by the author; Mondrian (per-category) conformal; step 11 README.
