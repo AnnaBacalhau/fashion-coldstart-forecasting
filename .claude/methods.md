@@ -50,6 +50,41 @@ and approval; readable commented code; fixed seeds; no invented results; flag an
 - **`data/raw`, `interim`, `processed`:** raw files are never modified; every transformation is
   reproducible from code.
 
+### Explained: ruff, pytest and dev-only dependencies
+Two code-quality tools: they do not make the project work, they check that it does.
+
+**ruff: spelling and grammar checker for code.**
+- *Linter* (*analyseur de code*): reads the code without running it and flags problems, such as an
+  unused `import`, a variable used before it is defined (a future crash) or common pitfalls like a
+  mutable default argument.
+- *Formatter* (*formateur*): rewrites the layout only (spaces, line breaks, quotes, import order),
+  never the behaviour, so every file looks as if one person wrote it.
+- Commands: `uv run ruff check .` (lint), `uv run ruff format .` (format). Rules in `pyproject.toml`
+  under `[tool.ruff]` (e.g. lines of at most 100 characters).
+
+**pytest: the experiment that checks the code does what we expect.**
+- A *unit test* (*test unitaire*) is a small function that calls one piece of code and checks the
+  result with `assert`. If the result is wrong, the test fails immediately, like calibrating an
+  instrument before trusting its measurements.
+- Example: `test_set_seed_makes_random_draws_reproducible` in `tests/test_config.py` checks that fixing
+  the seed gives the same random numbers twice, which enforces the reproducibility rule.
+- Command: `uv run pytest` (session 1: `4 passed`). Later tests will guard critical properties, e.g.
+  that no test product launches before a training product (no *data leakage* / *fuite de données*).
+
+**Dev-only dependencies.**
+
+| Type | Examples | Who needs it |
+|---|---|---|
+| Runtime (*exécution*) | `numpy`, later `duckdb`, `torch`… | anyone who runs the forecasts or the app |
+| Development (*développement*) | `ruff`, `pytest` | only whoever writes or checks the code |
+
+The forecasting code never imports ruff or pytest, so they sit in a separate group in
+`pyproject.toml` (`[dependency-groups] dev`): running the app does not require installing them.
+
+**Why it matters (interview):** GitHub Actions runs ruff and pytest on every push, which shows as a
+green ✅ or red ❌ next to each commit. A recruiter sees the code is clean and tested without reading it:
+*"Every change is linted and tested automatically in CI."*
+
 ### Next steps
 - Author downloads Visuelle 2.0 into `data/raw/`.
 - Step 2: read and describe the data structure, load it into DuckDB, write the 5 business queries.
