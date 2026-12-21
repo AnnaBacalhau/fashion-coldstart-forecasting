@@ -39,3 +39,6 @@ credentials*.json
 
 # ---------- Claude Code local settings ----------
 .claude/settings.local.json
+
+# ---------- Results on FAKE data: never commit (meaningless numbers) ----------
+reports/results/*_synthetic.csv
