@@ -6,10 +6,22 @@ readme = "README.md"
 # Python 3.12: the most recent version that all planned libraries
 # (torch, open_clip, chronos-forecasting, statsforecast) support reliably.
 requires-python = ">=3.12,<3.13"
-# Runtime dependencies are added step by step (e.g. duckdb in step 2),
-# so each addition is justified in .claude/methods.md.
+# Runtime dependencies; each one is justified in .claude/methods.md.
 dependencies = [
+    "chronos-forecasting>=3.0.0",
+    "duckdb>=2.0.1",
+    "matplotlib>=3.11.2",
+    "mlflow>=3.19.0",
     "numpy>=2",
+    "open-clip-torch>=4.3.0",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.10.0",
+    "statsforecast>=2.0.1",
+    "streamlit>=1.68.0",
+    "torch>=2.16.0",
+    "torchvision>=0.29.2",
 ]
 
 [dependency-groups]
@@ -17,6 +29,17 @@ dev = [
     "pytest>=8",
     "ruff>=0.8",
 ]
+
+# On Linux (GitHub Actions), install the CPU-only PyTorch build: the default
+# Linux wheel bundles several GB of GPU (CUDA) libraries we never use.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [build-system]
 requires = ["hatchling"]

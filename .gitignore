@@ -18,6 +18,7 @@ dist/
 .ipynb_checkpoints/
 mlruns/
 mlartifacts/
+mlflow.db
 
 # ---------- Model caches and large outputs ----------
 *.pt
