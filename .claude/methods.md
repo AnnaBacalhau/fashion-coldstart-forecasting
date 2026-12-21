@@ -232,3 +232,12 @@ green ✅ or red ❌ next to each commit. A recruiter sees the code is clean and
 - Consequences applied: attribution (authors, repository, paper, licence, changes made) shown at the
   top of the README and permanently in the Streamlit app (banner + sidebar); derived results shared
   under CC BY-NC-SA 4.0; code stays MIT; raw data still not included.
+
+### Online demo (2026-12-21)
+- Public repository = code and summary results only. A separate **private** repository
+  (`fashion-coldstart-demo`, built by `build_demo.py`) holds the light app plus the subset of data it
+  shows (1,019 test products, 1,689 analogues, 2,707 photos resized to 400 px, 54 MB), so the data
+  cannot be downloaded from the public repository.
+- Deployed on Streamlit Community Cloud from the private repository (Streamlit needed GitHub access to
+  private repositories). Access restricted to invited viewers. Data credits and CC BY-NC-SA 4.0 shown
+  in the app.
