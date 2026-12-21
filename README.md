@@ -41,6 +41,9 @@ the first time (image embeddings), 35 seconds after that.
 
 Full tables, interpretation and limitations: [docs/results.md](docs/results.md).
 
+**Live demo** (Streamlit): pick a new product, see its photo, its analogues and every forecast with
+its range. Available on request.
+
 ## Method
 
 | Step | What | Why |
@@ -108,7 +111,8 @@ src/fashion_coldstart/
   metrics.py       WAPE, MAE, bias, coverage, ordering cost
   pipeline.py      end-to-end experiment
   figures.py       README figures, drawn from the result files
-app/               Streamlit demo
+app/               Streamlit app (full, local)
+demo/              light app for the online demo, built by build_demo.py
 tests/             31 pytest tests (CI: ruff + pytest on every push)
 docs/              results and notes on the dataset paper
 reports/           result tables and figures

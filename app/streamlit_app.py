@@ -10,38 +10,12 @@ import pandas as pd
 import streamlit as st
 
 from fashion_coldstart.config import PROCESSED_DIR
+from fashion_coldstart.credits import attribution
 from fashion_coldstart.models import KNNAnalogues
 from fashion_coldstart.prep import product_curves
 from fashion_coldstart.split import make_season_split
 
 st.set_page_config(page_title="Cold-start fashion forecasting", layout="wide")
-
-
-DATA_AUTHORS = "Geri Skenderi, Christian Joppi, Matteo Denitto, Berniero Scarpa and Marco Cristani"
-DATA_REPO = "https://github.com/HumaticsLAB/visuelle2.0-code"
-DATA_PAGE = "https://humaticslab.github.io/forecasting/visuelle"
-PAPER = "https://arxiv.org/abs/2204.06972"
-LICENCE = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-
-
-def attribution(compact: bool = False) -> str:
-    """Credit required by the CC BY-NC-SA 4.0 licence: authors, source, licence, changes."""
-    if compact:
-        return (
-            f"**Data:** [Visuelle 2.0]({DATA_PAGE}) by {DATA_AUTHORS} "
-            f"([HumaticsLAB repository]({DATA_REPO}) · [paper]({PAPER})), "
-            f"licensed under [CC BY-NC-SA 4.0]({LICENCE})."
-        )
-    return (
-        f"**Data source:** [Visuelle 2.0]({DATA_PAGE})  \n"
-        f"**Authors:** {DATA_AUTHORS}  \n"
-        f"**Repository:** [HumaticsLAB/visuelle2.0-code]({DATA_REPO})  \n"
-        "**Paper:** [The Multi-Modal Universe of Fast-Fashion: "
-        f"The Visuelle 2.0 Benchmark]({PAPER}) (CVPR Workshops 2022)  \n"
-        f"**Licence:** [CC BY-NC-SA 4.0]({LICENCE}), non-commercial use  \n"
-        "**Changes made here:** weekly sales added up over shops per product, returns set to 0; "
-        "forecasts and intervals computed by this project and shared under the same licence."
-    )
 
 
 def show_image(images_dir, rel_path):
