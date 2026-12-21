@@ -29,8 +29,10 @@ and approval; readable commented code; fixed seeds; no invented results; flag an
 - **Target:** forecast the first 12 weeks of sales of a new product, per product then per size, with
   calibrated 50 % and 80 % intervals. Business decision supported: how many units to order.
 - **Data:** Visuelle 2.0 is obtained by the author through the official form; `data/` is git-ignored so
-  the data is never pushed. No dataset licence was found on the official page (checked 2026-12-20):
-  the data is treated as not redistributable, and the paper is cited.
+  the data is never pushed. No dataset licence was found on the official page (checked 2026-12-20).
+  Terms of use confirmed by the author (2026-12-21): the only stated condition is *"If you use
+  Visuelle 2.0, please cite our paper"* (Skenderi et al., CVPR Workshops 2022). Decision: cite the
+  paper in the README and never redistribute the data, since no licence grants that right.
 - **GitHub:** private repository, published by the author from VS Code after the first local commit.
 
 ### Step 1 decisions (and why)

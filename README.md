@@ -23,7 +23,9 @@ tags, sales per shop, prices and discounts, Google Trends and weather data.
 The dataset is **not included** in this repository. Request it through the form on the official page,
 then extract it into `data/raw/`. The whole `data/` folder is git-ignored.
 
-If you use the data, cite the authors:
+**Terms of use.** The official page gives no formal licence; its only stated condition is:
+*"If you use Visuelle 2.0, please cite our paper."* This repository therefore cites the paper and
+does not redistribute any data file. Please cite the authors if you use the data:
 
 ```bibtex
 @InProceedings{Skenderi_2022_CVPR,
