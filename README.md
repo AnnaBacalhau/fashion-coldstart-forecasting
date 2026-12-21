@@ -118,4 +118,5 @@ the authors is to cite their paper:
 
 ## Licence
 
-Code licence: not chosen yet. The Visuelle 2.0 data belongs to its authors.
+Code: [MIT](LICENSE). The licence covers the code only; the Visuelle 2.0 data belongs to its authors
+and is not included.

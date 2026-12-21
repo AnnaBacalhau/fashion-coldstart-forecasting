@@ -3,6 +3,8 @@ name = "fashion-coldstart-forecasting"
 version = "0.1.0"
 description = "Cold-start sales forecasting for new fashion products (Visuelle 2.0), with calibrated prediction intervals."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 # Python 3.12: the most recent version that all planned libraries
 # (torch, open_clip, chronos-forecasting, statsforecast) support reliably.
 requires-python = ">=3.12,<3.13"
