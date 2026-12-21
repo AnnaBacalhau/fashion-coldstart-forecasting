@@ -17,6 +17,17 @@ from fashion_coldstart.split import make_season_split
 st.set_page_config(page_title="Cold-start fashion forecasting", layout="wide")
 
 
+def show_image(images_dir, rel_path):
+    """Show a product photo; some files of the dataset are corrupted, so never crash."""
+    if images_dir is None:
+        return
+    path = images_dir / rel_path
+    try:
+        st.image(str(path), width="stretch")
+    except Exception:
+        st.caption("(image not readable)")
+
+
 @st.cache_data
 def load(data: str):
     if data == "synthetic":
@@ -58,7 +69,10 @@ pid = choice.split(" - ")[0]
 prod = test.set_index("product_id").loc[pid]
 
 methods = sorted(preds["method"].unique())
-shown = st.sidebar.multiselect("Methods", methods, default=methods[:3])
+preferred = ["category_average", "gradient_boosting", "knn_analogues"]
+shown = st.sidebar.multiselect(
+    "Methods", methods, default=[m for m in preferred if m in methods] or methods[:3]
+)
 level = st.sidebar.radio("Interval", ["80 %", "50 %"])
 lo_col, hi_col = ("lo80", "hi80") if level == "80 %" else ("lo50", "hi50")
 
@@ -66,8 +80,7 @@ st.title("Forecasting a garment that has never been sold")
 left, right = st.columns([1, 2])
 with left:
     st.subheader(pid)
-    if images_dir is not None and (images_dir / prod["image_path"]).exists():
-        st.image(str(images_dir / prod["image_path"]), use_container_width=True)
+    show_image(images_dir, prod["image_path"])
     st.write(
         {
             "season": prod["season"],
@@ -114,8 +127,7 @@ cols = st.columns(6)
 for col, j, s in zip(cols, idx[0], sim[0], strict=True):
     a = train.iloc[j]
     with col:
-        if images_dir is not None and (images_dir / a["image_path"]).exists():
-            st.image(str(images_dir / a["image_path"]), use_container_width=True)
+        show_image(images_dir, a["image_path"])
         st.caption(
             f"{a['product_id']} · {a['category']}, {a['color']}\n"
             f"similarity {s:.2f}\n12w sales {knn.Y_[j].sum():.0f}"

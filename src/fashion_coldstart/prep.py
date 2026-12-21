@@ -51,3 +51,32 @@ def allocate_to_sizes(
             for w in range(forecast.shape[1]):
                 rows.append((pid, size, w, float(forecast[i, w] * sh)))
     return pd.DataFrame(rows, columns=["product_id", "size", "week", "forecast"])
+
+
+def item_shop_eval(forecast: np.ndarray, product_ids, sales: pd.DataFrame, train_ids):
+    """Split product forecasts across shops, to evaluate at the paper's item x shop level.
+
+    Assumption: the list of shops receiving a product (allocation plan / plan
+    d'allocation) is decided before launch, so it is known. Each shop gets a share
+    proportional to its past sales (training products only), renormalised over the
+    shops of that product.
+
+    Returns (actual, forecast) arrays of shape (n_item_shop_pairs, 12).
+    """
+    s_train = sales[sales["product_id"].isin(train_ids)]
+    shop_weight = s_train.groupby("store_id")["units"].sum()
+    shop_weight = shop_weight / shop_weight.sum()
+    pos = {pid: i for i, pid in enumerate(product_ids)}
+    s = sales[sales["product_id"].isin(pos)]
+    actual = s.pivot_table(
+        index=["product_id", "store_id"],
+        columns="week",
+        values="units",
+        aggfunc="sum",
+        fill_value=0.0,
+    ).reindex(columns=range(forecast.shape[1]), fill_value=0.0)
+    pairs = actual.index.to_frame(index=False)
+    w = pairs["store_id"].map(shop_weight).fillna(shop_weight.min()).to_numpy()
+    w = w / pd.Series(w).groupby(pairs["product_id"].to_numpy()).transform("sum").to_numpy()
+    rows = pairs["product_id"].map(pos).to_numpy()
+    return actual.to_numpy(float), forecast[rows] * w[:, None]

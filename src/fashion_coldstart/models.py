@@ -78,15 +78,19 @@ class KNNAnalogues:
 class GradientBoosting:
     """Gradient boosting (boosting de gradient) on pre-launch features.
 
-    One HistGradientBoostingRegressor per week, trained on log(1 + units) so
-    that a few best-sellers do not dominate the loss. Image embeddings are
-    compressed with PCA (16 dimensions) to keep the model small on CPU.
+    One HistGradientBoostingRegressor per week. Two loss options:
+    - "log"     : squared error on log(1 + units), so best-sellers do not dominate.
+                  Drawback: back-transforming a mean of logs UNDER-forecasts the mean
+                  (retransformation bias / biais de retransformation).
+    - "poisson" : Poisson deviance on raw units, made for counts; unbiased in the mean.
+    Image embeddings are compressed with PCA (16 dimensions) to keep it small on CPU.
     """
 
-    name = "gradient_boosting"
-
-    def __init__(self, n_pca: int = 16, use_knn_feature: bool = True):
-        self.n_pca, self.use_knn_feature = n_pca, use_knn_feature
+    def __init__(self, n_pca: int = 16, use_knn_feature: bool = True, loss: str = "log"):
+        if loss not in ("log", "poisson"):
+            raise ValueError(f"loss must be 'log' or 'poisson', got {loss!r}")
+        self.n_pca, self.use_knn_feature, self.loss = n_pca, use_knn_feature, loss
+        self.name = "gradient_boosting" if loss == "log" else "gradient_boosting_poisson"
 
     def _X(self, products, emb, gtrends, fit=False):
         X = self.fb_.tabular(products, gtrends).to_numpy(float)
@@ -120,15 +124,18 @@ class GradientBoosting:
         if self.use_knn_feature:
             self.knn_ = KNNAnalogues().fit(products, Y, emb)
         X = self._X(products, emb, gtrends, fit=True)
-        Yl = np.log1p(np.asarray(Y, float))
+        Y = np.asarray(Y, float)
+        target = np.log1p(Y) if self.loss == "log" else Y
+        loss = "squared_error" if self.loss == "log" else "poisson"
         self.models_ = [
-            HistGradientBoostingRegressor(max_iter=200, learning_rate=0.05, random_state=SEED).fit(
-                X, Yl[:, w]
-            )
-            for w in range(Yl.shape[1])
+            HistGradientBoostingRegressor(
+                loss=loss, max_iter=200, learning_rate=0.05, random_state=SEED
+            ).fit(X, target[:, w])
+            for w in range(Y.shape[1])
         ]
         return self
 
     def predict(self, products, emb=None, gtrends=None, **_):
         X = self._X(products, emb, gtrends)
-        return np.clip(np.expm1(np.column_stack([m.predict(X) for m in self.models_])), 0, None)
+        pred = np.column_stack([m.predict(X) for m in self.models_])
+        return np.clip(np.expm1(pred) if self.loss == "log" else pred, 0, None)

@@ -30,20 +30,22 @@ def compute_clip_embeddings(
     torch.set_num_threads(max(torch.get_num_threads(), 1))
     model, _, preprocess = open_clip.create_model_and_transforms(MODEL_NAME, pretrained=PRETRAINED)
     model.eval()
-    out = []
     paths = list(image_paths)
+    out = np.full((len(paths), model.visual.output_dim), np.nan, dtype=np.float32)
     with torch.no_grad():
         for start in range(0, len(paths), batch_size):
-            batch = torch.stack(
-                [
-                    preprocess(Image.open(images_dir / p).convert("RGB"))
-                    for p in paths[start : start + batch_size]
-                ]
-            )
-            feats = model.encode_image(batch)
-            out.append((feats / feats.norm(dim=-1, keepdim=True)).numpy())
+            imgs, rows = [], []
+            for i, p in enumerate(paths[start : start + batch_size], start=start):
+                try:
+                    imgs.append(preprocess(Image.open(images_dir / p).convert("RGB")))
+                    rows.append(i)
+                except OSError as err:  # corrupted file: leave NaN, filled later
+                    print(f"  CLIP: cannot read {p} ({err}); embedding left empty", flush=True)
+            if imgs:
+                feats = model.encode_image(torch.stack(imgs))
+                out[rows] = (feats / feats.norm(dim=-1, keepdim=True)).numpy()
             print(f"  CLIP: {min(start + batch_size, len(paths))}/{len(paths)} images", flush=True)
-    return np.vstack(out).astype(np.float32)
+    return out
 
 
 def load_or_compute(
@@ -59,4 +61,22 @@ def load_or_compute(
         cached = pd.concat([cached, new])
         cache.parent.mkdir(parents=True, exist_ok=True)
         cached.to_parquet(cache)
-    return cached.loc[products["product_id"]].to_numpy(np.float32)
+    emb = cached.loc[products["product_id"]].to_numpy(np.float32)
+    return fill_missing(emb, products)
+
+
+def fill_missing(emb: np.ndarray, products: pd.DataFrame) -> np.ndarray:
+    """Unreadable images: use the mean embedding of the same category's other images.
+
+    Not leakage: images are known before launch, no sales are involved.
+    """
+    emb = np.array(emb, dtype=np.float32, copy=True)  # writable copy
+    bad = np.isnan(emb).any(axis=1)
+    if bad.any():
+        cats = products["category"].to_numpy()
+        for i in np.where(bad)[0]:
+            same = (cats == cats[i]) & ~bad
+            m = emb[same].mean(axis=0) if same.any() else np.nanmean(emb, axis=0)
+            emb[i] = m / np.linalg.norm(m)
+        print(f"  CLIP: {int(bad.sum())} unreadable image(s) replaced by their category mean")
+    return emb

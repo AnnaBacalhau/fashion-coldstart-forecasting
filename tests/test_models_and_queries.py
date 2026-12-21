@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from fashion_coldstart.models import CategoryAverage, GradientBoosting, KNNAnalogues
-from fashion_coldstart.prep import allocate_to_sizes, product_curves, size_curves
+from fashion_coldstart.prep import allocate_to_sizes, item_shop_eval, product_curves, size_curves
 from fashion_coldstart.queries import connect, run_business_queries
 from fashion_coldstart.split import make_season_split
 from fashion_coldstart.ts_baselines import TopDownTS
@@ -36,7 +36,10 @@ def test_product_curves_shape(synth):
     assert curves.to_numpy().sum() == pytest.approx(synth["sales"]["units"].sum())
 
 
-@pytest.mark.parametrize("model", [CategoryAverage(), KNNAnalogues(k=5), GradientBoosting()])
+@pytest.mark.parametrize(
+    "model",
+    [CategoryAverage(), KNNAnalogues(k=5), GradientBoosting(), GradientBoosting(loss="poisson")],
+)
 def test_models_predict_non_negative_12_weeks(parts, synth, model):
     ids, P, E, Y = parts
     model.fit(P["train"], Y["train"], emb=E["train"], gtrends=synth["gtrends"])
@@ -72,3 +75,11 @@ def test_size_allocation_preserves_totals(parts, synth):
     pids = P["test"]["product_id"].tolist()
     f = allocate_to_sizes(Y["test"], pids, synth["products"], shares)
     assert f["forecast"].sum() == pytest.approx(Y["test"].sum())
+
+
+def test_item_shop_split_preserves_product_totals(parts, synth):
+    ids, P, E, Y = parts
+    pids = P["test"]["product_id"].tolist()
+    actual, f = item_shop_eval(Y["test"], pids, synth["sales"], ids["train"])
+    assert f.sum() == pytest.approx(Y["test"].sum())
+    assert actual.sum() == pytest.approx(Y["test"].sum())

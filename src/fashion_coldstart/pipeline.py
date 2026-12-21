@@ -23,6 +23,7 @@ from fashion_coldstart.conformal import SplitConformal
 from fashion_coldstart.models import CategoryAverage, GradientBoosting, KNNAnalogues
 from fashion_coldstart.prep import (
     allocate_to_sizes,
+    item_shop_eval,
     product_curves,
     size_curves,
     size_level_actuals,
@@ -50,7 +51,12 @@ def fit_predict_all(products, sales, gtrends, emb, split, use_chronos=True, log=
     Y = {k: product_curves(sales, P[k]["product_id"]).to_numpy() for k in P}
 
     preds, timings = {}, {}
-    for model in (CategoryAverage(), KNNAnalogues(), GradientBoosting()):
+    for model in (
+        CategoryAverage(),
+        KNNAnalogues(),
+        GradientBoosting(loss="log"),
+        GradientBoosting(loss="poisson"),
+    ):
         t = time.time()
         model.fit(P["train"], Y["train"], emb=E["train"], gtrends=gtrends)
         preds[model.name] = {
@@ -147,7 +153,12 @@ def evaluate(preds, P, Y, products, sales, split):
                         "WAPE_%": M.wape(g["units"], g["forecast"]),
                     }
                 )
-        row["WAPE_size_%"] = M.wape(m["units"], m["forecast"])
+        if sales["size"].nunique() > 1:  # Visuelle 2.0 has no sizes: column omitted
+            row["WAPE_size_%"] = M.wape(m["units"], m["forecast"])
+        # Item x shop level, as in the Visuelle 2.0 paper (see docs/visuelle2_paper_notes.md).
+        y_is, f_is = item_shop_eval(yhat, P["test"]["product_id"].tolist(), sales, train_ids)
+        row["WAPE_item_shop_%"] = M.wape(y_is, f_is)
+        row["MAE_item_shop"] = M.mae(y_is, f_is)
         rows.append(row)
 
         for c_over, c_under in COST_RATIOS:
