@@ -213,6 +213,9 @@ def run(data: str = "synthetic", use_chronos: bool = True, track: bool = True, l
 
     split = make_season_split(products)
     log(f"Split: train={split.train_seasons} calib={split.calib_seasons} test={split.test_seasons}")
+    log(f"  date cut-offs: calib >= {split.calib_cutoff}, test >= {split.test_cutoff}")
+    n = {k: len(v) for k, v in split.ids(products).items()}
+    log(f"  products kept: {n}; excluded by the date rule: {split.excluded(products)}")
     leaks = leakage_report(products, split)
     for w in leaks:
         log(f"  LEAKAGE CHECK: {w}")

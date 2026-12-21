@@ -100,17 +100,28 @@ GROUP BY p.category
 ORDER BY mean_stores_per_product DESC
 """
 
+# Q3b - Launch curve: share of the 12-week sales made in each week since launch, by category.
+# Replaces the size curve on Visuelle 2.0, which has no size information.
+LAUNCH_CURVE = """
+SELECT p.category, s.week,
+       SUM(s.units) / SUM(SUM(s.units)) OVER (PARTITION BY p.category) AS share
+FROM sales s JOIN products p USING (product_id)
+GROUP BY p.category, s.week
+ORDER BY p.category, s.week
+"""
+
 BUSINESS_QUERIES = {
     "sales_by_category_season": SALES_BY_CATEGORY_SEASON,
     "discount_share": DISCOUNT_SHARE,
     "size_curve": SIZE_CURVE,
+    "launch_curve": LAUNCH_CURVE,
     "early_sell_through": EARLY_SELL_THROUGH,
     "store_coverage": STORE_COVERAGE,
 }
 
 
 def run_business_queries(con: duckdb.DuckDBPyConnection) -> dict[str, pd.DataFrame]:
-    """Run the five queries and return one DataFrame per query."""
+    """Run the business queries and return one DataFrame per query."""
     return {name: con.execute(sql).df() for name, sql in BUSINESS_QUERIES.items()}
 
 

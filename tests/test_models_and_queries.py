@@ -24,7 +24,7 @@ def parts(synth):
 def test_five_business_queries_return_rows(synth):
     con = connect(synth["products"], synth["sales"], synth["gtrends"])
     results = run_business_queries(con)
-    assert len(results) == 5
+    assert len(results) == 6  # 5 + launch curve (Visuelle has no sizes)
     assert all(len(df) > 0 for df in results.values())
     shares = results["size_curve"].groupby("category")["share"].sum()
     assert np.allclose(shares, 1.0)  # size shares add up to 100 % per category

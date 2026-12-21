@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from fashion_coldstart.schema import season_key
-from fashion_coldstart.split import leakage_report, make_season_split
+from fashion_coldstart.split import SeasonSplit, leakage_report, make_season_split
 
 
 def test_season_key_orders_chronologically():
@@ -37,10 +37,22 @@ def test_every_train_product_launches_before_every_test_product(synth):
 
 def test_leakage_is_detected_when_a_train_product_launches_late(synth):
     p = synth["products"].copy()
-    split = make_season_split(p)
-    late = p.index[p["season"] == split.train_seasons[-1]][0]
+    s = make_season_split(p)
+    late = p.index[p["season"] == s.train_seasons[-1]][0]
     p.loc[late, "release_date"] = pd.Timestamp("2030-01-01")  # a "train" product from the future
-    assert any("on or after" in w for w in leakage_report(p, split))
+    labels_only = SeasonSplit(s.train_seasons, s.calib_seasons, s.test_seasons)  # no date rule
+    assert any("on or after" in w for w in leakage_report(p, labels_only))
+
+
+def test_date_cutoff_excludes_late_launcher(synth):
+    p = synth["products"].copy()
+    s0 = make_season_split(p)
+    late = p.index[p["season"] == s0.train_seasons[-1]][0]
+    p.loc[late, "release_date"] = pd.Timestamp("2030-01-01")
+    s = make_season_split(p)
+    assert p.loc[late, "product_id"] not in s.ids(p)["train"]
+    assert s.excluded(p)["train"] >= 1
+    assert not any("on or after" in w for w in leakage_report(p, s))
 
 
 def test_too_few_seasons_raises(synth):
