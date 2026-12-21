@@ -112,3 +112,27 @@ BUSINESS_QUERIES = {
 def run_business_queries(con: duckdb.DuckDBPyConnection) -> dict[str, pd.DataFrame]:
     """Run the five queries and return one DataFrame per query."""
     return {name: con.execute(sql).df() for name, sql in BUSINESS_QUERIES.items()}
+
+
+if __name__ == "__main__":
+    # uv run python -m fashion_coldstart.queries --data visuelle
+    import argparse
+
+    from fashion_coldstart.config import REPORTS_DIR
+
+    ap = argparse.ArgumentParser(description="Run the 5 business queries and save them as CSV.")
+    ap.add_argument("--data", choices=["synthetic", "visuelle"], default="synthetic")
+    args = ap.parse_args()
+    if args.data == "synthetic":
+        from fashion_coldstart.synthetic import make_synthetic
+
+        products, sales, gtrends, _ = make_synthetic()
+    else:
+        from fashion_coldstart.visuelle import load_canonical
+
+        products, sales, gtrends, _ = load_canonical()
+    out = REPORTS_DIR / "results" / "queries"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, df in run_business_queries(connect(products, sales, gtrends)).items():
+        df.to_csv(out / f"{name}_{args.data}.csv", index=False)
+        print(f"\n== {name} ==\n{df.round(3).head(15).to_string(index=False)}")

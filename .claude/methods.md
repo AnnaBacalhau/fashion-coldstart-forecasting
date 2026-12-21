@@ -90,3 +90,91 @@ green ✅ or red ❌ next to each commit. A recruiter sees the code is clean and
 ### Next steps
 - Author downloads Visuelle 2.0 into `data/raw/`.
 - Step 2: read and describe the data structure, load it into DuckDB, write the 5 business queries.
+
+---
+
+## 2026-12-21 — Session 2: steps 2–10 built autonomously (branch `autonomous/steps-2-10`)
+
+### Context
+- The author was away (following from her phone via Claude Code Remote Control) and asked for
+  steps 2–10 to be built without stopping for approval at each step. All work is on a separate
+  branch, reviewed afterwards (`docs/review-steps-2-10.md`). Nothing pushed.
+- The Visuelle 2.0 download failed (zip left at 0 bytes, 08:59). Consequence: **all code was
+  developed and tested on a synthetic dataset**; no result on real data exists yet.
+- Facts gathered: the paper (arXiv 2204.06972 v2) and the authors' code (`visuelle2.0-code`),
+  summarised in `docs/visuelle2_paper_notes.md`.
+
+### Architecture decision: canonical tables + one adapter
+- All modelling code reads three standard tables (`schema.py`): products, sales (product x store
+  x size x week since launch), gtrends. Only `visuelle.py` knows the raw file format.
+- Why: the raw format could not be inspected; this isolates the risk to one module and lets the
+  whole pipeline be tested on synthetic data with the same tables.
+- `synthetic.py` creates a FAKE dataset (attributes drive sales, size curves per category,
+  intermittent size-level counts). Its results are git-ignored so they can never be reported.
+
+### Step 2 — DuckDB + 5 business queries (`queries.py`)
+- DuckDB: in-process analytical SQL database, no server, queries pandas tables directly.
+- Queries: sales by category x season; share of units sold at a discount; size curve per
+  category; sell-through in weeks 1–2 (share of 12-week sales); store coverage per product.
+
+### Step 3 — split by season (`split.py`)
+- Seasons sorted chronologically: last = test, previous = calibration (for conformal intervals),
+  older = train. A random split would leak the future.
+- `leakage_report` checks: no product in two parts; earlier parts launch strictly before later
+  parts; and a "soft leakage" warning when the 12-week sales window of earlier products overlaps
+  the launch of later ones (shared calendar shocks). Printed and logged in MLflow at every run.
+
+### Step 4 — baselines (`models.CategoryAverage`, `ts_baselines.py`)
+- Category average: a new product sells like the mean past product of its category.
+- ARIMA / ETS / Croston cannot run on a product without history. Choice: **top-down**
+  (approche descendante): fit them on the category's weekly "sales per active product" series
+  (calendar time, cut at the first launch being forecast → no leakage), then scale the category
+  launch curve by forecast / historical mean. Croston runs on category x size series (intermittent).
+- Bug found and fixed: weeks with no product on sale (between collections) were filled with 0,
+  which made ETS forecast ~0. They are unknown demand, not zero demand → linear interpolation.
+
+### Step 5 — cold start (`features.py`, `embeddings.py`, `models.py`)
+- CLIP ViT-B-32 (open_clip, weights `laion2b_s34b_b79k`), computed once, cached in
+  `data/processed/` (Parquet). Pre-launch features only: one-hot attributes, price, launch month,
+  Google Trends level and recent change over the 52 weeks before release.
+- kNN analogues: cosine similarity on [image embedding, attributes], k = 11 (as in the paper).
+- Gradient boosting: one `HistGradientBoostingRegressor` per week on log(1+units); CLIP reduced
+  by PCA to 16 dims; the kNN forecast is a feature, computed **leave-one-out** during training
+  (otherwise each training product would be its own neighbour = leakage).
+
+### Step 6 — Chronos-Bolt small, zero-shot, CPU (`chronos_model.py`)
+- `chronos_category`: same input as ARIMA/ETS → fair foundation-vs-classical comparison.
+- `chronos_trends`: Chronos forecasts the product's Google Trends (mean of its 3 attributes) for
+  12 weeks; the relative change (capped 0.2–5x) scales the kNN analogue curve.
+
+### Step 7 — conformal prediction (`conformal.py`)
+- Split conformal: residuals of models trained on train, measured on the calibration season.
+  Normalised scores |y − ŷ| / (ŷ + 1), one quantile per week, finite-sample correction.
+- Applied to every method, weekly and on the 12-week total; coverage of 50 % and 80 % intervals
+  measured on test, by category and by size. Unit test: coverage within ±4 points of nominal on
+  exchangeable synthetic data.
+
+### Step 8 — evaluation (`metrics.py`, `pipeline.py`)
+- WAPE (same formula as the authors' code), MAE, bias, coverage; size level by allocating the
+  product forecast with the train size curve of its category.
+- Business cost: order = conformal quantile of the 12-week total at the newsvendor critical
+  ratio c_stockout / (c_stockout + c_overstock); sensitivity for ratios 1:1, 1:2, 1:4, 2:1.
+- Comparison with the paper: documented as **context only** (paper = item x shop level, 10 %
+  most recent pairs; this project = product level, last season).
+
+### Step 9 — MLflow (`tracking.py`)
+- One run per method, params (seasons), metrics, leakage warnings and git commit as tags,
+  result CSVs as artifacts. Recent MLflow refuses plain `./mlruns` folders → SQLite `mlflow.db`.
+
+### Step 10 — Streamlit app (`app/streamlit_app.py`)
+- Pick a test product: image, attributes, forecasts with 50/80 % bands vs actual, 12-week totals,
+  6 analogues with images and similarity. Tested headlessly (Streamlit AppTest): no exception.
+
+### Other decisions
+- CI: CPU-only PyTorch wheels on Linux (`[tool.uv.sources]`), avoiding several GB of CUDA libraries.
+- Tests: 28 (split/leakage, metrics by hand, conformal coverage, models, queries, size allocation).
+
+### Next steps
+- Get a complete download, run `python -m fashion_coldstart.visuelle describe`, fix the adapter.
+- Run steps 2–10 on real data; check the leakage report, timings (< 30 min per step) and results.
+- Add an item x shop evaluation for a fairer comparison with the paper.

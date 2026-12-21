@@ -3,8 +3,9 @@
 Forecasting the first 12 weeks of sales of a **new fashion product that has no sales history**
 (*cold-start* forecasting), per product and then per size, with **calibrated prediction intervals**.
 
-> **Status:** work in progress. Step 1 of 11 (repository setup) is done.
-> No results yet: this section will only report numbers produced by the code in this repository.
+> **Status:** work in progress. Steps 1–10 are implemented and tested on a synthetic dataset;
+> they have not yet been run on Visuelle 2.0. No results yet: this README will only report
+> numbers produced by the code in this repository, on the real data.
 
 ## Problem
 
@@ -43,16 +44,18 @@ does not redistribute any data file. Please cite the authors if you use the data
 | Step | Content |
 |---|---|
 | 1 | Repository, uv, ruff, pytest, GitHub Actions ✅ |
-| 2 | DuckDB loading and 5 business SQL queries |
-| 3 | Time-based train/test split by season |
-| 4 | Baselines (statsforecast ARIMA, ETS, Croston; category average) |
-| 5 | Cold-start: CLIP image embeddings, attributes, kNN analogues, gradient boosting |
-| 6 | Chronos-Bolt (small, CPU, zero-shot) |
-| 7 | Conformal prediction intervals (50 % and 80 %), coverage by category and size |
-| 8 | Evaluation: WAPE, MAE, bias, coverage, business cost; comparison with the paper |
-| 9 | MLflow experiment tracking (local) |
-| 10 | Streamlit demo app |
+| 2 | DuckDB loading and 5 business SQL queries 🧪 |
+| 3 | Time-based train/test split by season 🧪 |
+| 4 | Baselines (statsforecast ARIMA, ETS, Croston; category average) 🧪 |
+| 5 | Cold-start: CLIP image embeddings, attributes, kNN analogues, gradient boosting 🧪 |
+| 6 | Chronos-Bolt (small, CPU, zero-shot) 🧪 |
+| 7 | Conformal prediction intervals (50 % and 80 %), coverage by category and size 🧪 |
+| 8 | Evaluation: WAPE, MAE, bias, coverage, business cost; comparison with the paper 🧪 |
+| 9 | MLflow experiment tracking (local) 🧪 |
+| 10 | Streamlit demo app 🧪 |
 | 11 | Final README: results, limitations |
+
+🧪 = implemented and tested on synthetic data, not yet run on the real data.
 
 Everything runs on a CPU laptop (MacBook Air, no GPU), under 30 minutes per step.
 
@@ -61,7 +64,18 @@ Everything runs on a CPU laptop (MacBook Air, no GPU), under 30 minutes per step
 ```
 fashion-coldstart-forecasting/
 ├── src/fashion_coldstart/   # Python package: all reusable code
-│   └── config.py            # paths, random seed, forecast horizon
+│   ├── config.py            # paths, random seed, forecast horizon
+│   ├── schema.py            # the 3 canonical tables
+│   ├── visuelle.py          # raw Visuelle 2.0 files -> canonical tables
+│   ├── queries.py           # DuckDB + business SQL queries
+│   ├── split.py             # season split + leakage checks
+│   ├── models.py, ts_baselines.py, chronos_model.py   # forecasters
+│   ├── conformal.py         # prediction intervals
+│   ├── metrics.py           # WAPE, MAE, bias, coverage, business cost
+│   ├── pipeline.py          # end-to-end experiment
+│   └── tracking.py          # MLflow
+├── app/streamlit_app.py     # demo app
+├── docs/                    # paper notes, review notes
 ├── tests/                   # pytest tests
 ├── notebooks/               # exploration and reports (they import from src/)
 ├── data/                    # git-ignored
@@ -81,7 +95,14 @@ Requires [uv](https://docs.astral.sh/uv/).
 uv sync                    # creates .venv with Python 3.12 and the exact locked versions
 uv run ruff check .        # lint
 uv run pytest              # tests
+
+uv run python -m fashion_coldstart.visuelle describe          # list the dataset files
+uv run python -m fashion_coldstart.queries --data visuelle    # 5 business SQL queries
+uv run python -m fashion_coldstart.pipeline --data visuelle   # split, models, intervals, evaluation
+uv run streamlit run app/streamlit_app.py                     # demo app
 ```
+
+Use `--data synthetic` to try everything on a small fake dataset (meaningless numbers).
 
 ## Licence
 
