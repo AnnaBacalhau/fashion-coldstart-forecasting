@@ -265,3 +265,15 @@ composited the photos onto white.)
   of each shop gives 66.7 (1.14 units per item-shop-week, 39 % zeros). So most of the gap comes from
   the unlearned shop split, not from the product models.
 - README, docs/results.md, figures and the demo data were regenerated.
+
+### Session 5, continued: chart legend and product-by-product comparison
+
+- **Chart fix.** In both apps a reader could not tell what the coloured bands meant. Now only one
+  method's interval is shaded (chosen in the sidebar), each line and band is labelled, and a
+  "How to read this chart" box explains it. Why: a chart without a key is not readable.
+- **Product-by-product comparison** (`metrics.compare_by_product`). The user noticed that gradient
+  boosting often looks the worst in the app. Averages hide this, so the pipeline now writes
+  `method_shares_*.csv` (best / worst / too low, per method) and `error_by_sales_quarter_*.csv`.
+  Result: boosting is the best on 41 % of products and the worst on 31 %; it halves the error on
+  small sellers but misses the best sellers the most (−618 units). Every method under-forecasts
+  hits. Added to `docs/results.md`, the guide (finding 6) and the interview sheet.

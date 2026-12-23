@@ -247,6 +247,11 @@ def run(data: str = "synthetic", use_chronos: bool = True, track: bool = True, l
     log(check.round(2).to_string(index=False))
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     long.to_parquet(PROCESSED_DIR / f"predictions_{data}.parquet")
+    # Product by product: where each main method wins or loses (12-week totals).
+    main = ["category_average", "gradient_boosting", "gradient_boosting_poisson", "knn_analogues"]
+    shares, by_quarter = M.compare_by_product(long, [m for m in main if m in preds])
+    shares.to_csv(out / f"method_shares_{data}.csv", index=False)
+    by_quarter.to_csv(out / f"error_by_sales_quarter_{data}.csv", index=False)
 
     if track:
         from fashion_coldstart.tracking import log_runs

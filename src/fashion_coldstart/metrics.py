@@ -57,3 +57,48 @@ def newsvendor_quantile(cost_overstock: float, cost_stockout: float) -> float:
     Example: stock-out 2, overstock 1 -> order the 2/3 quantile.
     """
     return cost_stockout / (cost_stockout + cost_overstock)
+
+
+def compare_by_product(long, methods=None):
+    """Product by product, on the 12-week total: who wins, who loses, and on which products.
+
+    `long` has one row per method x product x week (forecast, actual).
+    Returns two tables:
+    - shares: % of products where each method is the best / the worst of the compared
+      methods (smallest / largest absolute error), and where it forecasts too low;
+    - by_quarter: total absolute error and mean signed error (forecast - actual) for
+      four groups of products cut by their actual 12-week sales (quartiles).
+    """
+    import pandas as pd
+
+    t = long.groupby(["product_id", "method"])[["forecast", "actual"]].sum().reset_index()
+    if methods is not None:
+        t = t[t["method"].isin(methods)]
+    t["abs_error"] = (t["forecast"] - t["actual"]).abs()
+    t["signed_error"] = t["forecast"] - t["actual"]
+    err = t.pivot(index="product_id", columns="method", values="abs_error")
+    fc = t.pivot(index="product_id", columns="method", values="forecast")
+    actual = t.drop_duplicates("product_id").set_index("product_id")["actual"].reindex(err.index)
+    shares = (
+        pd.DataFrame(
+            {
+                "best_%": err.idxmin(axis=1).value_counts(normalize=True) * 100,
+                "worst_%": err.idxmax(axis=1).value_counts(normalize=True) * 100,
+                "too_low_%": fc.lt(actual, axis=0).mean() * 100,
+            }
+        )
+        .fillna(0.0)
+        .rename_axis("method")
+        .reset_index()
+    )
+    labels = ["Q1 smallest sellers", "Q2", "Q3", "Q4 best sellers"]
+    quarter = pd.qcut(actual, 4, labels=labels)
+    t["sales_quarter"] = t["product_id"].map(quarter)
+    by_quarter = (
+        t.groupby(["sales_quarter", "method"], observed=True)
+        .agg(abs_error_total=("abs_error", "sum"), mean_signed_error=("signed_error", "mean"))
+        .reset_index()
+    )
+    med = actual.groupby(quarter, observed=True).median().rename("median_actual_12w")
+    by_quarter = by_quarter.merge(med, left_on="sales_quarter", right_index=True)
+    return shares, by_quarter

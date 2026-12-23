@@ -61,6 +61,30 @@ Ordering the conformal quantile of the 12-week total that minimises the cost
    59 % of medium coats and 61 % of long dresses (`coverage_by_category_visuelle.csv`). Per-category (Mondrian) conformal is the fix.
 5. Total runtime 35 s; CLIP embeddings of 5,355 images ≈ 75 s, computed once.
 
+## Product by product: who wins where (12-week totals, 4 main methods)
+`method_shares_visuelle.csv` and `error_by_sales_quarter_visuelle.csv`.
+
+| method | best on % of products | worst on % | forecast too low on % |
+|---|---|---|---|
+| gradient_boosting | 41.0 | 30.6 | 55.1 |
+| category_average | 24.0 | 28.5 | 36.4 |
+| knn_analogues | 21.1 | 34.2 | 30.9 |
+| gradient_boosting_poisson | 13.8 | 6.8 | 42.5 |
+
+Total absolute error (units) by quarter of actual sales (median 12-week sales in brackets):
+
+| products | category_average | gradient_boosting | gradient_boosting_poisson | knn_analogues |
+|---|---|---|---|---|
+| Q1 smallest sellers (39) | 57,883 | **27,584** | 44,978 | 67,404 |
+| Q2 (122) | 34,775 | **17,846** | 32,230 | 53,528 |
+| Q3 (252) | **21,233** | 29,609 | 27,933 | 39,496 |
+| Q4 best sellers (603) | 139,076 | 158,481 | 137,237 | **119,636** |
+
+Log gradient boosting halves the error on small and medium sellers but is the worst on best
+sellers, which every method under-forecasts (mean error −618 units for it, −533 for the category
+average, −398 for kNN). The Poisson version is rarely the worst (6.8 % of products). Best sellers
+carry most units, hence the cost results above.
+
 ## Comparison with the Visuelle 2.0 paper (context, not a ranking)
 - Closest paper setting: new-product demand forecasting with images, **item x shop** level, WAPE **89.02**,
   MAE **0.99** (CrossAttnRNN, Table 1 of the paper).
