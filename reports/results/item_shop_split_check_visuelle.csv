@@ -1,0 +1,4 @@
+product_forecast,shop_split,WAPE_%,MAE
+perfect,our_shop_split,90.6827770529952,1.0371247099504366
+perfect,perfect_shop_totals,66.72617231284981,0.7631367758579407
+-,share_of_zero_item_shop_weeks_%,39.27549345566264,1.1436843286618128

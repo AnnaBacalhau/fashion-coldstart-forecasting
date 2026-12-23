@@ -241,3 +241,27 @@ green ✅ or red ❌ next to each commit. A recruiter sees the code is clean and
 - Deployed on Streamlit Community Cloud from the private repository (Streamlit needed GitHub access to
   private repositories). Access restricted to invited viewers. Data credits and CC BY-NC-SA 4.0 shown
   in the app.
+
+## 2026-12-23 — Session 5: CLIP background fix and the paper gap
+
+### Context
+While writing the didactic guide, the product photos were placed in a figure and appeared on black.
+The Visuelle PNGs have a **transparent** background; `embeddings.py` opened them with
+`.convert("RGB")`, which drops the alpha channel and paints the background black. CLIP therefore saw
+every garment on a black square. (The online demo was not affected: `build_demo.py` already
+composited the photos onto white.)
+
+### Decisions
+- **Fix**: `load_on_white()` flattens transparency onto white before CLIP (like a shop packshot).
+  New cache file `clip_..._white.parquet`, so the black-background vectors can never be reused.
+  New test `tests/test_embeddings.py` (transparent pixel → white).
+- **Effect** (test AW19): gradient boosting WAPE 76.7 → 75.4 %, Poisson 80.9 → 79.7 %, kNN 92.5 →
+  91.9 %, Chronos-trends 93.1 → 92.6 %; the four methods without images are identical, which confirms
+  the change comes only from the photos. Cost saving of log boosting vs category average: 6.5 → 7.7 %
+  (1:1), 11.7 → 12.0 % (1:2). No conclusion changed. Lesson: look at the data, not only its numbers.
+- **Why our item × shop WAPE is worse than the paper's (102.2 vs 89.02)**: new diagnostic
+  `prep.item_shop_split_check()` → `item_shop_split_check_visuelle.csv`. With a *perfect* product
+  forecast, our shop split rule (past shop share) alone gives WAPE 90.7; even the real 12-week share
+  of each shop gives 66.7 (1.14 units per item-shop-week, 39 % zeros). So most of the gap comes from
+  the unlearned shop split, not from the product models.
+- README, docs/results.md, figures and the demo data were regenerated.

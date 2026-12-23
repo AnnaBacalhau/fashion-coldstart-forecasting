@@ -51,162 +51,162 @@ category_average,0.8,shorts,3,1.0
 category_average,0.8,sleeveless,70,0.875
 category_average,0.8,solid color top,51,0.8022875816993464
 category_average,0.8,trapeze dress,24,0.8541666666666666
-knn_analogues,0.5,culottes,156,0.5769230769230769
-knn_analogues,0.5,doll dress,75,0.3888888888888889
-knn_analogues,0.5,drop sleeve,20,0.4125
-knn_analogues,0.5,gitana skirt,6,0.4166666666666667
-knn_analogues,0.5,jumpsuit,4,0.25
-knn_analogues,0.5,kimono dress,37,0.5022522522522522
-knn_analogues,0.5,long cardigan,10,0.5833333333333334
-knn_analogues,0.5,long coat,31,0.6989247311827957
-knn_analogues,0.5,long dress,34,0.49019607843137253
-knn_analogues,0.5,long duster,8,0.7395833333333334
-knn_analogues,0.5,long sleeve,284,0.5886150234741784
-knn_analogues,0.5,maxi,5,0.55
-knn_analogues,0.5,medium cardigan,11,0.49242424242424243
-knn_analogues,0.5,medium coat,37,0.6621621621621622
-knn_analogues,0.5,miniskirt,10,0.575
-knn_analogues,0.5,patterned top,22,0.4621212121212121
-knn_analogues,0.5,printed shirt,28,0.4583333333333333
-knn_analogues,0.5,sheath dress,15,0.38333333333333336
-knn_analogues,0.5,shirt dress,5,0.5166666666666667
-knn_analogues,0.5,short cardigan,13,0.5128205128205128
-knn_analogues,0.5,short coat,8,0.65625
-knn_analogues,0.5,short sleeves,52,0.47275641025641024
+knn_analogues,0.5,culottes,156,0.5779914529914529
+knn_analogues,0.5,doll dress,75,0.4122222222222222
+knn_analogues,0.5,drop sleeve,20,0.45
+knn_analogues,0.5,gitana skirt,6,0.4027777777777778
+knn_analogues,0.5,jumpsuit,4,0.3333333333333333
+knn_analogues,0.5,kimono dress,37,0.509009009009009
+knn_analogues,0.5,long cardigan,10,0.5916666666666667
+knn_analogues,0.5,long coat,31,0.6935483870967742
+knn_analogues,0.5,long dress,34,0.5049019607843137
+knn_analogues,0.5,long duster,8,0.6875
+knn_analogues,0.5,long sleeve,284,0.5980046948356808
+knn_analogues,0.5,maxi,5,0.43333333333333335
+knn_analogues,0.5,medium cardigan,11,0.5227272727272727
+knn_analogues,0.5,medium coat,37,0.6193693693693694
+knn_analogues,0.5,miniskirt,10,0.4666666666666667
+knn_analogues,0.5,patterned top,22,0.48484848484848486
+knn_analogues,0.5,printed shirt,28,0.5
+knn_analogues,0.5,sheath dress,15,0.45
+knn_analogues,0.5,shirt dress,5,0.4
+knn_analogues,0.5,short cardigan,13,0.5448717948717948
+knn_analogues,0.5,short coat,8,0.625
+knn_analogues,0.5,short sleeves,52,0.4807692307692308
 knn_analogues,0.5,shorts,3,0.9444444444444444
-knn_analogues,0.5,sleeveless,70,0.5226190476190476
-knn_analogues,0.5,solid color top,51,0.48366013071895425
-knn_analogues,0.5,trapeze dress,24,0.4513888888888889
-knn_analogues,0.8,culottes,156,0.8632478632478633
-knn_analogues,0.8,doll dress,75,0.6688888888888889
-knn_analogues,0.8,drop sleeve,20,0.7958333333333333
-knn_analogues,0.8,gitana skirt,6,0.9027777777777778
-knn_analogues,0.8,jumpsuit,4,0.75
-knn_analogues,0.8,kimono dress,37,0.6936936936936937
+knn_analogues,0.5,sleeveless,70,0.5583333333333333
+knn_analogues,0.5,solid color top,51,0.46405228758169936
+knn_analogues,0.5,trapeze dress,24,0.4930555555555556
+knn_analogues,0.8,culottes,156,0.8707264957264957
+knn_analogues,0.8,doll dress,75,0.7088888888888889
+knn_analogues,0.8,drop sleeve,20,0.7708333333333334
+knn_analogues,0.8,gitana skirt,6,0.8472222222222222
+knn_analogues,0.8,jumpsuit,4,0.6875
+knn_analogues,0.8,kimono dress,37,0.6801801801801802
 knn_analogues,0.8,long cardigan,10,0.9333333333333333
-knn_analogues,0.8,long coat,31,0.8897849462365591
-knn_analogues,0.8,long dress,34,0.6862745098039216
-knn_analogues,0.8,long duster,8,0.875
-knn_analogues,0.8,long sleeve,284,0.8571009389671361
-knn_analogues,0.8,maxi,5,0.6666666666666666
-knn_analogues,0.8,medium cardigan,11,0.9166666666666666
-knn_analogues,0.8,medium coat,37,0.786036036036036
-knn_analogues,0.8,miniskirt,10,0.875
-knn_analogues,0.8,patterned top,22,0.8295454545454546
-knn_analogues,0.8,printed shirt,28,0.8720238095238095
-knn_analogues,0.8,sheath dress,15,0.6777777777777778
-knn_analogues,0.8,shirt dress,5,0.8833333333333333
-knn_analogues,0.8,short cardigan,13,0.7692307692307693
-knn_analogues,0.8,short coat,8,0.8541666666666666
-knn_analogues,0.8,short sleeves,52,0.8685897435897436
+knn_analogues,0.8,long coat,31,0.8951612903225806
+knn_analogues,0.8,long dress,34,0.7132352941176471
+knn_analogues,0.8,long duster,8,0.9791666666666666
+knn_analogues,0.8,long sleeve,284,0.8617957746478874
+knn_analogues,0.8,maxi,5,0.48333333333333334
+knn_analogues,0.8,medium cardigan,11,0.946969696969697
+knn_analogues,0.8,medium coat,37,0.7747747747747747
+knn_analogues,0.8,miniskirt,10,0.85
+knn_analogues,0.8,patterned top,22,0.8181818181818182
+knn_analogues,0.8,printed shirt,28,0.8809523809523809
+knn_analogues,0.8,sheath dress,15,0.7277777777777777
+knn_analogues,0.8,shirt dress,5,0.9166666666666666
+knn_analogues,0.8,short cardigan,13,0.8397435897435898
+knn_analogues,0.8,short coat,8,0.8229166666666666
+knn_analogues,0.8,short sleeves,52,0.8413461538461539
 knn_analogues,0.8,shorts,3,1.0
-knn_analogues,0.8,sleeveless,70,0.8476190476190476
-knn_analogues,0.8,solid color top,51,0.8447712418300654
-knn_analogues,0.8,trapeze dress,24,0.7152777777777778
-gradient_boosting,0.5,culottes,156,0.5763888888888888
-gradient_boosting,0.5,doll dress,75,0.38222222222222224
-gradient_boosting,0.5,drop sleeve,20,0.4875
-gradient_boosting,0.5,gitana skirt,6,0.4027777777777778
-gradient_boosting,0.5,jumpsuit,4,0.5208333333333334
-gradient_boosting,0.5,kimono dress,37,0.35585585585585583
-gradient_boosting,0.5,long cardigan,10,0.6416666666666667
-gradient_boosting,0.5,long coat,31,0.6290322580645161
-gradient_boosting,0.5,long dress,34,0.38235294117647056
-gradient_boosting,0.5,long duster,8,0.6770833333333334
-gradient_boosting,0.5,long sleeve,284,0.528755868544601
-gradient_boosting,0.5,maxi,5,0.15
-gradient_boosting,0.5,medium cardigan,11,0.5606060606060606
-gradient_boosting,0.5,medium coat,37,0.34459459459459457
-gradient_boosting,0.5,miniskirt,10,0.4166666666666667
-gradient_boosting,0.5,patterned top,22,0.5681818181818182
-gradient_boosting,0.5,printed shirt,28,0.6041666666666666
+knn_analogues,0.8,sleeveless,70,0.85
+knn_analogues,0.8,solid color top,51,0.8366013071895425
+knn_analogues,0.8,trapeze dress,24,0.7430555555555556
+gradient_boosting,0.5,culottes,156,0.5881410256410257
+gradient_boosting,0.5,doll dress,75,0.3977777777777778
+gradient_boosting,0.5,drop sleeve,20,0.43333333333333335
+gradient_boosting,0.5,gitana skirt,6,0.4583333333333333
+gradient_boosting,0.5,jumpsuit,4,0.4791666666666667
+gradient_boosting,0.5,kimono dress,37,0.3333333333333333
+gradient_boosting,0.5,long cardigan,10,0.7083333333333334
+gradient_boosting,0.5,long coat,31,0.6639784946236559
+gradient_boosting,0.5,long dress,34,0.39950980392156865
+gradient_boosting,0.5,long duster,8,0.7916666666666666
+gradient_boosting,0.5,long sleeve,284,0.5378521126760564
+gradient_boosting,0.5,maxi,5,0.08333333333333333
+gradient_boosting,0.5,medium cardigan,11,0.6666666666666666
+gradient_boosting,0.5,medium coat,37,0.35135135135135137
+gradient_boosting,0.5,miniskirt,10,0.55
+gradient_boosting,0.5,patterned top,22,0.5303030303030303
+gradient_boosting,0.5,printed shirt,28,0.6190476190476191
 gradient_boosting,0.5,sheath dress,15,0.4722222222222222
-gradient_boosting,0.5,shirt dress,5,0.38333333333333336
-gradient_boosting,0.5,short cardigan,13,0.46153846153846156
-gradient_boosting,0.5,short coat,8,0.46875
-gradient_boosting,0.5,short sleeves,52,0.5897435897435898
-gradient_boosting,0.5,shorts,3,0.4722222222222222
-gradient_boosting,0.5,sleeveless,70,0.4357142857142857
-gradient_boosting,0.5,solid color top,51,0.45751633986928103
-gradient_boosting,0.5,trapeze dress,24,0.3541666666666667
-gradient_boosting,0.8,culottes,156,0.8846153846153846
-gradient_boosting,0.8,doll dress,75,0.7344444444444445
-gradient_boosting,0.8,drop sleeve,20,0.7916666666666666
-gradient_boosting,0.8,gitana skirt,6,0.7777777777777778
+gradient_boosting,0.5,shirt dress,5,0.5833333333333334
+gradient_boosting,0.5,short cardigan,13,0.6282051282051282
+gradient_boosting,0.5,short coat,8,0.4270833333333333
+gradient_boosting,0.5,short sleeves,52,0.6073717948717948
+gradient_boosting,0.5,shorts,3,0.6944444444444444
+gradient_boosting,0.5,sleeveless,70,0.44047619047619047
+gradient_boosting,0.5,solid color top,51,0.4477124183006536
+gradient_boosting,0.5,trapeze dress,24,0.3055555555555556
+gradient_boosting,0.8,culottes,156,0.8883547008547008
+gradient_boosting,0.8,doll dress,75,0.7355555555555555
+gradient_boosting,0.8,drop sleeve,20,0.8
+gradient_boosting,0.8,gitana skirt,6,0.8055555555555556
 gradient_boosting,0.8,jumpsuit,4,0.75
-gradient_boosting,0.8,kimono dress,37,0.6576576576576577
-gradient_boosting,0.8,long cardigan,10,0.9666666666666667
-gradient_boosting,0.8,long coat,31,0.956989247311828
-gradient_boosting,0.8,long dress,34,0.5931372549019608
-gradient_boosting,0.8,long duster,8,0.90625
-gradient_boosting,0.8,long sleeve,284,0.8491784037558685
-gradient_boosting,0.8,maxi,5,0.4166666666666667
+gradient_boosting,0.8,kimono dress,37,0.5563063063063063
+gradient_boosting,0.8,long cardigan,10,0.975
+gradient_boosting,0.8,long coat,31,0.9408602150537635
+gradient_boosting,0.8,long dress,34,0.6102941176470589
+gradient_boosting,0.8,long duster,8,0.9895833333333334
+gradient_boosting,0.8,long sleeve,284,0.829518779342723
+gradient_boosting,0.8,maxi,5,0.2833333333333333
 gradient_boosting,0.8,medium cardigan,11,0.8409090909090909
-gradient_boosting,0.8,medium coat,37,0.6509009009009009
-gradient_boosting,0.8,miniskirt,10,0.75
-gradient_boosting,0.8,patterned top,22,0.8522727272727273
-gradient_boosting,0.8,printed shirt,28,0.9166666666666666
-gradient_boosting,0.8,sheath dress,15,0.7777777777777778
-gradient_boosting,0.8,shirt dress,5,0.9666666666666667
-gradient_boosting,0.8,short cardigan,13,0.8717948717948718
-gradient_boosting,0.8,short coat,8,0.8333333333333334
-gradient_boosting,0.8,short sleeves,52,0.8798076923076923
-gradient_boosting,0.8,shorts,3,0.6666666666666666
-gradient_boosting,0.8,sleeveless,70,0.7761904761904762
-gradient_boosting,0.8,solid color top,51,0.7777777777777778
-gradient_boosting,0.8,trapeze dress,24,0.7048611111111112
-gradient_boosting_poisson,0.5,culottes,156,0.5737179487179487
-gradient_boosting_poisson,0.5,doll dress,75,0.39222222222222225
-gradient_boosting_poisson,0.5,drop sleeve,20,0.42083333333333334
-gradient_boosting_poisson,0.5,gitana skirt,6,0.4305555555555556
-gradient_boosting_poisson,0.5,jumpsuit,4,0.4375
-gradient_boosting_poisson,0.5,kimono dress,37,0.42117117117117114
-gradient_boosting_poisson,0.5,long cardigan,10,0.5833333333333334
-gradient_boosting_poisson,0.5,long coat,31,0.7096774193548387
-gradient_boosting_poisson,0.5,long dress,34,0.4264705882352941
-gradient_boosting_poisson,0.5,long duster,8,0.7083333333333334
-gradient_boosting_poisson,0.5,long sleeve,284,0.5695422535211268
-gradient_boosting_poisson,0.5,maxi,5,0.4166666666666667
-gradient_boosting_poisson,0.5,medium cardigan,11,0.49242424242424243
-gradient_boosting_poisson,0.5,medium coat,37,0.481981981981982
-gradient_boosting_poisson,0.5,miniskirt,10,0.5333333333333333
-gradient_boosting_poisson,0.5,patterned top,22,0.5189393939393939
-gradient_boosting_poisson,0.5,printed shirt,28,0.5476190476190477
-gradient_boosting_poisson,0.5,sheath dress,15,0.4388888888888889
-gradient_boosting_poisson,0.5,shirt dress,5,0.4
-gradient_boosting_poisson,0.5,short cardigan,13,0.48717948717948717
-gradient_boosting_poisson,0.5,short coat,8,0.5104166666666666
-gradient_boosting_poisson,0.5,short sleeves,52,0.5560897435897436
-gradient_boosting_poisson,0.5,shorts,3,0.6111111111111112
-gradient_boosting_poisson,0.5,sleeveless,70,0.4714285714285714
-gradient_boosting_poisson,0.5,solid color top,51,0.5032679738562091
-gradient_boosting_poisson,0.5,trapeze dress,24,0.3923611111111111
-gradient_boosting_poisson,0.8,culottes,156,0.8808760683760684
-gradient_boosting_poisson,0.8,doll dress,75,0.7311111111111112
-gradient_boosting_poisson,0.8,drop sleeve,20,0.7791666666666667
+gradient_boosting,0.8,medium coat,37,0.5855855855855856
+gradient_boosting,0.8,miniskirt,10,0.825
+gradient_boosting,0.8,patterned top,22,0.8371212121212122
+gradient_boosting,0.8,printed shirt,28,0.8928571428571429
+gradient_boosting,0.8,sheath dress,15,0.7444444444444445
+gradient_boosting,0.8,shirt dress,5,1.0
+gradient_boosting,0.8,short cardigan,13,0.8525641025641025
+gradient_boosting,0.8,short coat,8,0.6979166666666666
+gradient_boosting,0.8,short sleeves,52,0.8910256410256411
+gradient_boosting,0.8,shorts,3,0.9722222222222222
+gradient_boosting,0.8,sleeveless,70,0.7690476190476191
+gradient_boosting,0.8,solid color top,51,0.7271241830065359
+gradient_boosting,0.8,trapeze dress,24,0.6388888888888888
+gradient_boosting_poisson,0.5,culottes,156,0.5683760683760684
+gradient_boosting_poisson,0.5,doll dress,75,0.40444444444444444
+gradient_boosting_poisson,0.5,drop sleeve,20,0.4
+gradient_boosting_poisson,0.5,gitana skirt,6,0.4722222222222222
+gradient_boosting_poisson,0.5,jumpsuit,4,0.4791666666666667
+gradient_boosting_poisson,0.5,kimono dress,37,0.4099099099099099
+gradient_boosting_poisson,0.5,long cardigan,10,0.5583333333333333
+gradient_boosting_poisson,0.5,long coat,31,0.6989247311827957
+gradient_boosting_poisson,0.5,long dress,34,0.40441176470588236
+gradient_boosting_poisson,0.5,long duster,8,0.78125
+gradient_boosting_poisson,0.5,long sleeve,284,0.5762910798122066
+gradient_boosting_poisson,0.5,maxi,5,0.2
+gradient_boosting_poisson,0.5,medium cardigan,11,0.5984848484848485
+gradient_boosting_poisson,0.5,medium coat,37,0.49774774774774777
+gradient_boosting_poisson,0.5,miniskirt,10,0.525
+gradient_boosting_poisson,0.5,patterned top,22,0.5416666666666666
+gradient_boosting_poisson,0.5,printed shirt,28,0.5863095238095238
+gradient_boosting_poisson,0.5,sheath dress,15,0.4166666666666667
+gradient_boosting_poisson,0.5,shirt dress,5,0.4666666666666667
+gradient_boosting_poisson,0.5,short cardigan,13,0.6025641025641025
+gradient_boosting_poisson,0.5,short coat,8,0.46875
+gradient_boosting_poisson,0.5,short sleeves,52,0.5464743589743589
+gradient_boosting_poisson,0.5,shorts,3,0.8611111111111112
+gradient_boosting_poisson,0.5,sleeveless,70,0.4857142857142857
+gradient_boosting_poisson,0.5,solid color top,51,0.4852941176470588
+gradient_boosting_poisson,0.5,trapeze dress,24,0.3645833333333333
+gradient_boosting_poisson,0.8,culottes,156,0.8766025641025641
+gradient_boosting_poisson,0.8,doll dress,75,0.7366666666666667
+gradient_boosting_poisson,0.8,drop sleeve,20,0.8125
 gradient_boosting_poisson,0.8,gitana skirt,6,0.8333333333333334
 gradient_boosting_poisson,0.8,jumpsuit,4,0.75
-gradient_boosting_poisson,0.8,kimono dress,37,0.6418918918918919
-gradient_boosting_poisson,0.8,long cardigan,10,0.9333333333333333
-gradient_boosting_poisson,0.8,long coat,31,0.9435483870967742
-gradient_boosting_poisson,0.8,long dress,34,0.5882352941176471
-gradient_boosting_poisson,0.8,long duster,8,0.90625
-gradient_boosting_poisson,0.8,long sleeve,284,0.8309859154929577
-gradient_boosting_poisson,0.8,maxi,5,0.5666666666666667
-gradient_boosting_poisson,0.8,medium cardigan,11,0.8712121212121212
-gradient_boosting_poisson,0.8,medium coat,37,0.6261261261261262
-gradient_boosting_poisson,0.8,miniskirt,10,0.8
-gradient_boosting_poisson,0.8,patterned top,22,0.821969696969697
-gradient_boosting_poisson,0.8,printed shirt,28,0.9017857142857143
-gradient_boosting_poisson,0.8,sheath dress,15,0.7388888888888889
-gradient_boosting_poisson,0.8,shirt dress,5,0.9166666666666666
-gradient_boosting_poisson,0.8,short cardigan,13,0.8397435897435898
-gradient_boosting_poisson,0.8,short coat,8,0.7708333333333334
-gradient_boosting_poisson,0.8,short sleeves,52,0.875
-gradient_boosting_poisson,0.8,shorts,3,0.7777777777777778
-gradient_boosting_poisson,0.8,sleeveless,70,0.7964285714285714
-gradient_boosting_poisson,0.8,solid color top,51,0.7761437908496732
-gradient_boosting_poisson,0.8,trapeze dress,24,0.6840277777777778
+gradient_boosting_poisson,0.8,kimono dress,37,0.5563063063063063
+gradient_boosting_poisson,0.8,long cardigan,10,0.9666666666666667
+gradient_boosting_poisson,0.8,long coat,31,0.9274193548387096
+gradient_boosting_poisson,0.8,long dress,34,0.5784313725490197
+gradient_boosting_poisson,0.8,long duster,8,1.0
+gradient_boosting_poisson,0.8,long sleeve,284,0.8242370892018779
+gradient_boosting_poisson,0.8,maxi,5,0.36666666666666664
+gradient_boosting_poisson,0.8,medium cardigan,11,0.8939393939393939
+gradient_boosting_poisson,0.8,medium coat,37,0.6418918918918919
+gradient_boosting_poisson,0.8,miniskirt,10,0.8416666666666667
+gradient_boosting_poisson,0.8,patterned top,22,0.8295454545454546
+gradient_boosting_poisson,0.8,printed shirt,28,0.9166666666666666
+gradient_boosting_poisson,0.8,sheath dress,15,0.7055555555555556
+gradient_boosting_poisson,0.8,shirt dress,5,0.9333333333333333
+gradient_boosting_poisson,0.8,short cardigan,13,0.8269230769230769
+gradient_boosting_poisson,0.8,short coat,8,0.6770833333333334
+gradient_boosting_poisson,0.8,short sleeves,52,0.8846153846153846
+gradient_boosting_poisson,0.8,shorts,3,0.9166666666666666
+gradient_boosting_poisson,0.8,sleeveless,70,0.7821428571428571
+gradient_boosting_poisson,0.8,solid color top,51,0.7516339869281046
+gradient_boosting_poisson,0.8,trapeze dress,24,0.6736111111111112
 arima,0.5,culottes,156,0.5582264957264957
 arima,0.5,doll dress,75,0.4677777777777778
 arima,0.5,drop sleeve,20,0.36666666666666664
@@ -415,55 +415,55 @@ chronos_category,0.8,shorts,3,1.0
 chronos_category,0.8,sleeveless,70,0.8976190476190476
 chronos_category,0.8,solid color top,51,0.7859477124183006
 chronos_category,0.8,trapeze dress,24,0.6597222222222222
-chronos_trends,0.5,culottes,156,0.5833333333333334
-chronos_trends,0.5,doll dress,75,0.3788888888888889
-chronos_trends,0.5,drop sleeve,20,0.4166666666666667
-chronos_trends,0.5,gitana skirt,6,0.4305555555555556
-chronos_trends,0.5,jumpsuit,4,0.25
-chronos_trends,0.5,kimono dress,37,0.49774774774774777
-chronos_trends,0.5,long cardigan,10,0.5666666666666667
-chronos_trends,0.5,long coat,31,0.6881720430107527
-chronos_trends,0.5,long dress,34,0.4877450980392157
-chronos_trends,0.5,long duster,8,0.7395833333333334
-chronos_trends,0.5,long sleeve,284,0.579518779342723
-chronos_trends,0.5,maxi,5,0.55
-chronos_trends,0.5,medium cardigan,11,0.5
-chronos_trends,0.5,medium coat,37,0.6711711711711712
-chronos_trends,0.5,miniskirt,10,0.5666666666666667
-chronos_trends,0.5,patterned top,22,0.4583333333333333
-chronos_trends,0.5,printed shirt,28,0.46130952380952384
-chronos_trends,0.5,sheath dress,15,0.3888888888888889
-chronos_trends,0.5,shirt dress,5,0.5
-chronos_trends,0.5,short cardigan,13,0.5128205128205128
-chronos_trends,0.5,short coat,8,0.6875
-chronos_trends,0.5,short sleeves,52,0.49198717948717946
+chronos_trends,0.5,culottes,156,0.5892094017094017
+chronos_trends,0.5,doll dress,75,0.41333333333333333
+chronos_trends,0.5,drop sleeve,20,0.45416666666666666
+chronos_trends,0.5,gitana skirt,6,0.4027777777777778
+chronos_trends,0.5,jumpsuit,4,0.3541666666666667
+chronos_trends,0.5,kimono dress,37,0.5225225225225225
+chronos_trends,0.5,long cardigan,10,0.5833333333333334
+chronos_trends,0.5,long coat,31,0.6801075268817204
+chronos_trends,0.5,long dress,34,0.49754901960784315
+chronos_trends,0.5,long duster,8,0.75
+chronos_trends,0.5,long sleeve,284,0.6012323943661971
+chronos_trends,0.5,maxi,5,0.45
+chronos_trends,0.5,medium cardigan,11,0.5303030303030303
+chronos_trends,0.5,medium coat,37,0.6328828828828829
+chronos_trends,0.5,miniskirt,10,0.475
+chronos_trends,0.5,patterned top,22,0.4962121212121212
+chronos_trends,0.5,printed shirt,28,0.5029761904761905
+chronos_trends,0.5,sheath dress,15,0.42777777777777776
+chronos_trends,0.5,shirt dress,5,0.4166666666666667
+chronos_trends,0.5,short cardigan,13,0.5512820512820513
+chronos_trends,0.5,short coat,8,0.65625
+chronos_trends,0.5,short sleeves,52,0.48717948717948717
 chronos_trends,0.5,shorts,3,0.9722222222222222
-chronos_trends,0.5,sleeveless,70,0.5166666666666667
-chronos_trends,0.5,solid color top,51,0.477124183006536
-chronos_trends,0.5,trapeze dress,24,0.4444444444444444
-chronos_trends,0.8,culottes,156,0.8600427350427351
-chronos_trends,0.8,doll dress,75,0.6744444444444444
-chronos_trends,0.8,drop sleeve,20,0.7958333333333333
-chronos_trends,0.8,gitana skirt,6,0.9166666666666666
-chronos_trends,0.8,jumpsuit,4,0.75
-chronos_trends,0.8,kimono dress,37,0.6801801801801802
-chronos_trends,0.8,long cardigan,10,0.9416666666666667
-chronos_trends,0.8,long coat,31,0.9139784946236559
-chronos_trends,0.8,long dress,34,0.6887254901960784
-chronos_trends,0.8,long duster,8,0.8854166666666666
-chronos_trends,0.8,long sleeve,284,0.8685446009389671
-chronos_trends,0.8,maxi,5,0.65
-chronos_trends,0.8,medium cardigan,11,0.9242424242424242
-chronos_trends,0.8,medium coat,37,0.795045045045045
-chronos_trends,0.8,miniskirt,10,0.8833333333333333
-chronos_trends,0.8,patterned top,22,0.8333333333333334
-chronos_trends,0.8,printed shirt,28,0.8779761904761905
-chronos_trends,0.8,sheath dress,15,0.6777777777777778
-chronos_trends,0.8,shirt dress,5,0.9
-chronos_trends,0.8,short cardigan,13,0.782051282051282
-chronos_trends,0.8,short coat,8,0.84375
-chronos_trends,0.8,short sleeves,52,0.8717948717948718
+chronos_trends,0.5,sleeveless,70,0.555952380952381
+chronos_trends,0.5,solid color top,51,0.47549019607843135
+chronos_trends,0.5,trapeze dress,24,0.5104166666666666
+chronos_trends,0.8,culottes,156,0.8701923076923077
+chronos_trends,0.8,doll dress,75,0.7111111111111111
+chronos_trends,0.8,drop sleeve,20,0.7875
+chronos_trends,0.8,gitana skirt,6,0.8472222222222222
+chronos_trends,0.8,jumpsuit,4,0.7083333333333334
+chronos_trends,0.8,kimono dress,37,0.668918918918919
+chronos_trends,0.8,long cardigan,10,0.9166666666666666
+chronos_trends,0.8,long coat,31,0.9032258064516129
+chronos_trends,0.8,long dress,34,0.7083333333333334
+chronos_trends,0.8,long duster,8,0.9895833333333334
+chronos_trends,0.8,long sleeve,284,0.8782276995305164
+chronos_trends,0.8,maxi,5,0.5166666666666667
+chronos_trends,0.8,medium cardigan,11,0.9545454545454546
+chronos_trends,0.8,medium coat,37,0.777027027027027
+chronos_trends,0.8,miniskirt,10,0.85
+chronos_trends,0.8,patterned top,22,0.8181818181818182
+chronos_trends,0.8,printed shirt,28,0.8839285714285714
+chronos_trends,0.8,sheath dress,15,0.7166666666666667
+chronos_trends,0.8,shirt dress,5,0.9166666666666666
+chronos_trends,0.8,short cardigan,13,0.8333333333333334
+chronos_trends,0.8,short coat,8,0.8333333333333334
+chronos_trends,0.8,short sleeves,52,0.8461538461538461
 chronos_trends,0.8,shorts,3,1.0
-chronos_trends,0.8,sleeveless,70,0.8511904761904762
-chronos_trends,0.8,solid color top,51,0.8398692810457516
-chronos_trends,0.8,trapeze dress,24,0.6979166666666666
+chronos_trends,0.8,sleeveless,70,0.8523809523809524
+chronos_trends,0.8,solid color top,51,0.8349673202614379
+chronos_trends,0.8,trapeze dress,24,0.7326388888888888

@@ -24,6 +24,7 @@ from fashion_coldstart.models import CategoryAverage, GradientBoosting, KNNAnalo
 from fashion_coldstart.prep import (
     allocate_to_sizes,
     item_shop_eval,
+    item_shop_split_check,
     product_curves,
     size_curves,
     size_level_actuals,
@@ -240,6 +241,10 @@ def run(data: str = "synthetic", use_chronos: bool = True, track: bool = True, l
     by_cat.to_csv(out / f"coverage_by_category_{data}.csv", index=False)
     by_size.to_csv(out / f"coverage_by_size_{data}.csv", index=False)
     costs.to_csv(out / f"business_cost_{data}.csv", index=False)
+    # Diagnostic for the paper comparison: error of the shop split with a perfect product forecast.
+    check = item_shop_split_check(P["test"]["product_id"], sales, split.ids(products)["train"])
+    check.to_csv(out / f"item_shop_split_check_{data}.csv", index=False)
+    log(check.round(2).to_string(index=False))
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     long.to_parquet(PROCESSED_DIR / f"predictions_{data}.parquet")
 

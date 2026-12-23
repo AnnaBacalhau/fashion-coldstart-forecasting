@@ -26,16 +26,16 @@ the first time (image embeddings), 35 seconds after that.
 
 ## Key results (test season AW19, 1,019 new products)
 
-- **Gradient boosting on pre-launch features is the most accurate**: WAPE 76.7 % vs 82.8 % for the
-  naive "category average" baseline. It cuts the simulated ordering cost by **6.5 %** when an unsold
-  unit and a missed sale cost the same, and by **11.7 %** when a missed sale costs twice as much.
-- **It under-forecasts by 41 %** (trained on log sales, it predicts close to the median). A
-  **Poisson-loss** version reduces the bias to −16 % and is the only method that still beats the
+- **Gradient boosting on pre-launch features is the most accurate**: WAPE 75.4 % vs 82.8 % for the
+  naive "category average" baseline. It cuts the simulated ordering cost by **7.7 %** when an unsold
+  unit and a missed sale cost the same, and by **12.0 %** when a missed sale costs twice as much.
+- **It under-forecasts by 43 %** (trained on log sales, it predicts close to the median). A
+  **Poisson-loss** version reduces the bias to −18 % and is the only method that still beats the
   baseline when missed sales cost 4x more (−4.7 %). The best model depends on the business cost.
 - **Image analogues (CLIP + kNN), Chronos-Bolt and ARIMA / ETS / Croston do not beat the category
   average** on this data: an honest negative result.
-- **Conformal prediction intervals are well calibrated overall** (80 % intervals contain 80.5–86.2 %
-  of actual values), **but not in every category** (as low as 59 % for long dresses).
+- **Conformal prediction intervals are well calibrated overall** (80 % intervals contain 79.8–86.2 %
+  of actual values), **but not in every category** (as low as 56 % for kimono dresses).
 
 ![Simulated ordering cost](reports/figures/cost_vs_baseline.png)
 
@@ -66,7 +66,9 @@ its range. Available on request.
 
 The authors' image-based new-product model reaches WAPE **89.02** / MAE **0.99** per item and shop
 ([Skenderi et al., 2022](https://arxiv.org/abs/2204.06972)). At the same level, this project's best
-model reaches WAPE **103.6** / MAE **1.18**. The test sets differ, so this is context, not a ranking.
+model reaches WAPE **102.2** / MAE **1.17**. Most of the gap comes from spreading our product forecast
+over shops with a simple rule: even with a *perfect* product forecast, that rule alone gives WAPE
+**90.7**. The test sets also differ, so this is context, not a ranking.
 
 ## Limitations
 
@@ -74,7 +76,7 @@ model reaches WAPE **103.6** / MAE **1.18**. The test sets differ, so this is co
 - Collections overlap in time: 102 products (≈2 %) are excluded by the date cut-offs, and 370
   calibration products are still on sale when the test season starts (flagged at every run).
 - One test season only; default hyper-parameters (no tuning, so no selection on the test set).
-- Data quirks handled: one corrupted image, returns (negative sales) clipped at 0, launch dates that
+- Data quirks handled: transparent photo backgrounds flattened onto white before CLIP, one corrupted image, returns (negative sales) clipped at 0, launch dates that
   differ by shop (first launch used).
 
 ## How to reproduce

@@ -80,3 +80,55 @@ def item_shop_eval(forecast: np.ndarray, product_ids, sales: pd.DataFrame, train
     w = w / pd.Series(w).groupby(pairs["product_id"].to_numpy()).transform("sum").to_numpy()
     rows = pairs["product_id"].map(pos).to_numpy()
     return actual.to_numpy(float), forecast[rows] * w[:, None]
+
+
+def item_shop_split_check(product_ids, sales: pd.DataFrame, train_ids) -> pd.DataFrame:
+    """How much item x shop error comes from the shop split alone? (diagnostic)
+
+    Gives the split a PERFECT product forecast (the real weekly sales of each product):
+    - "our_shop_split": shares from past shop sales, as in item_shop_eval;
+    - "perfect_shop_totals": each shop's real 12-week share of the product. Not
+      achievable before launch; it measures the week-to-week noise inside a shop.
+    Any WAPE left is due to the split, not to the product forecast.
+    """
+    from fashion_coldstart.metrics import mae, wape
+
+    product_ids = list(product_ids)
+    Y = product_curves(sales, product_ids).to_numpy()
+    y_is, f_is = item_shop_eval(Y, product_ids, sales, train_ids)
+    s = sales[sales["product_id"].isin(product_ids)]
+    act = s.pivot_table(
+        index=["product_id", "store_id"],
+        columns="week",
+        values="units",
+        aggfunc="sum",
+        fill_value=0.0,
+    ).reindex(columns=range(Y.shape[1]), fill_value=0.0)
+    tot = act.sum(axis=1)
+    share = (tot / tot.groupby(level=0).transform("sum")).fillna(0.0).to_numpy()
+    pos = {pid: i for i, pid in enumerate(product_ids)}
+    rows = [pos[p] for p in act.index.get_level_values(0)]
+    f_perfect = Y[rows] * share[:, None]
+    a = act.to_numpy(float)
+    return pd.DataFrame(
+        [
+            {
+                "product_forecast": "perfect",
+                "shop_split": "our_shop_split",
+                "WAPE_%": wape(y_is, f_is),
+                "MAE": mae(y_is, f_is),
+            },
+            {
+                "product_forecast": "perfect",
+                "shop_split": "perfect_shop_totals",
+                "WAPE_%": wape(a, f_perfect),
+                "MAE": mae(a, f_perfect),
+            },
+            {
+                "product_forecast": "-",
+                "shop_split": "share_of_zero_item_shop_weeks_%",
+                "WAPE_%": float(100 * (a == 0).mean()),
+                "MAE": float(a.mean()),
+            },
+        ]
+    )

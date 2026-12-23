@@ -5,6 +5,11 @@ and semantically similar garments get close vectors. We use the pre-trained
 ViT-B-32 model as-is (no training), which runs on CPU.
 
 The result is cached in data/processed/, so the slow part runs only once.
+
+The Visuelle photos are PNGs with a TRANSPARENT background. A plain
+.convert("RGB") drops the transparency and paints the background black, so
+CLIP would see every garment on a black square. `load_on_white` pastes the
+garment on white first, like a shop packshot (and like the demo app shows).
 """
 
 from pathlib import Path
@@ -15,7 +20,18 @@ import pandas as pd
 from fashion_coldstart.config import PROCESSED_DIR, SEED
 
 MODEL_NAME, PRETRAINED = "ViT-B-32", "laion2b_s34b_b79k"
-CACHE_FILE = PROCESSED_DIR / f"clip_{MODEL_NAME}_{PRETRAINED}.parquet"
+# "_white" in the name: never reuse vectors computed on black backgrounds.
+CACHE_FILE = PROCESSED_DIR / f"clip_{MODEL_NAME}_{PRETRAINED}_white.parquet"
+
+
+def load_on_white(path):
+    """Open an image and flatten any transparency onto a white background (RGB)."""
+    from PIL import Image
+
+    with Image.open(path) as im:
+        im = im.convert("RGBA")
+        bg = Image.new("RGBA", im.size, "white")
+        return Image.alpha_composite(bg, im).convert("RGB")
 
 
 def compute_clip_embeddings(
@@ -24,7 +40,6 @@ def compute_clip_embeddings(
     """Embed every image; returns an array (n_images, 512), L2-normalised."""
     import open_clip
     import torch
-    from PIL import Image
 
     torch.manual_seed(SEED)
     torch.set_num_threads(max(torch.get_num_threads(), 1))
@@ -37,7 +52,7 @@ def compute_clip_embeddings(
             imgs, rows = [], []
             for i, p in enumerate(paths[start : start + batch_size], start=start):
                 try:
-                    imgs.append(preprocess(Image.open(images_dir / p).convert("RGB")))
+                    imgs.append(preprocess(load_on_white(images_dir / p)))
                     rows.append(i)
                 except OSError as err:  # corrupted file: leave NaN, filled later
                     print(f"  CLIP: cannot read {p} ({err}); embedding left empty", flush=True)
